@@ -9,9 +9,9 @@
 <style>
   :root {
     --bg: #05070e;
-    --glass: rgba(15, 20, 36, 0.85);
-    --glass2: rgba(23, 31, 54, 0.92);
-    --border: rgba(56, 189, 248, 0.25);
+    --glass: #0e1424;
+    --glass2: #161f36;
+    --border: rgba(56, 189, 248, 0.3);
     --text: #f8fafc;
     --muted: #94a3b8;
     --cyan: #00f2fe;
@@ -23,31 +23,30 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
   body {
-    background: radial-gradient(circle at 15% 10%, #131c38 0%, #05070e 48%, #0d081c 100%);
+    background: radial-gradient(circle at 15% 10%, #131c38 0%, #05070e 50%, #0d081c 100%);
     color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 70px;
+    line-height: 1.55;
+    padding-bottom: 80px;
     overflow-x: hidden;
   }
-  .rgb-bar { height: 4px; background: linear-gradient(90deg, #ff0055, #fbbf24, #00ff88, #00f2fe, #a855f7, #ff0055); background-size: 300% 100%; animation: rgbFlow 3s linear infinite; }
+  .rgb-bar { height: 5px; background: linear-gradient(90deg, #ff0055, #fbbf24, #00ff88, #00f2fe, #a855f7, #ff0055); background-size: 300% 100%; animation: rgbFlow 3s linear infinite; }
   @keyframes rgbFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
   header {
-    position: relative;
     text-align: center;
-    padding: 24px 14px 16px;
-    background: linear-gradient(180deg, rgba(24,34,66,0.7) 0%, rgba(5,7,14,0) 100%);
+    padding: 26px 14px 18px;
+    background: linear-gradient(180deg, rgba(24,34,66,0.75) 0%, rgba(5,7,14,0) 100%);
     border-bottom: 1px solid var(--border);
   }
   .badge-live {
     display: inline-flex; align-items: center; gap: 7px;
-    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
-    color: #34d399; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 30px; margin-bottom: 10px;
+    background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
+    color: #34d399; font-size: 12px; font-weight: 700; padding: 5px 15px; border-radius: 30px; margin-bottom: 10px;
   }
   .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; animation: pulse 1.3s infinite; }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
   .brand-wrap { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   h1 {
-    font-size: 27px; font-weight: 900; letter-spacing: 0.8px;
+    font-size: 28px; font-weight: 900; letter-spacing: 0.8px;
     background: linear-gradient(90deg, #00f2fe, #ffffff, #ff2a85, #fbbf24);
     background-size: 200% auto;
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -55,8 +54,8 @@
   }
   @keyframes shineText { to { background-position: 200% center; } }
   .butterfly {
-    display: inline-block; font-size: 26px;
-    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.85));
+    display: inline-block; font-size: 28px;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.9));
     animation: flutter 1.5s ease-in-out infinite alternate;
   }
   .butterfly.right {
@@ -73,86 +72,91 @@
     50% { transform: translateY(4px) rotate(-5deg) scaleX(0.6); }
     100% { transform: translateY(-5px) rotate(10deg) scaleX(1.06); }
   }
-  .subtitle { color: #cbd5e1; font-size: 13px; margin-top: 5px; }
-  .quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 12px 10px; max-width: 940px; margin: 0 auto; }
+  .subtitle { color: #cbd5e1; font-size: 13.5px; margin-top: 6px; }
+  .quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px 10px; max-width: 960px; margin: 0 auto; }
   .quick-nav a {
     text-decoration: none; color: #f1f5f9; background: var(--glass2);
-    border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px;
-    font-size: 12px; font-weight: 700; transition: 0.2s;
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 22px;
+    font-size: 12.5px; font-weight: 700; transition: 0.2s;
   }
   .quick-nav a:hover { border-color: var(--cyan); color: var(--cyan); }
-  .container { max-width: 880px; margin: 0 auto; padding: 0 12px; }
+  .container { max-width: 920px; margin: 0 auto; padding: 0 12px; }
   .sticky-input {
     position: sticky; top: 0; z-index: 99;
-    background: rgba(5, 7, 14, 0.94); backdrop-filter: blur(14px);
-    padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    background: rgba(5, 7, 14, 0.96); backdrop-filter: blur(14px);
+    padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 18px;
   }
   .input-wrap { display: flex; gap: 8px; }
   input[type="text"], input[type="number"], select {
-    width: 100%; background: rgba(15, 22, 40, 0.96); border: 2px solid var(--border);
-    color: #fff; padding: 12px 14px; border-radius: 13px; font-size: 16px; outline: none; transition: 0.25s;
+    width: 100%; background: #10182b; border: 2px solid var(--border);
+    color: #fff; padding: 14px 16px; border-radius: 14px; font-size: 17px; outline: none; transition: 0.25s;
   }
-  input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 242, 254, 0.25); }
+  input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0, 242, 254, 0.28); }
   .btn-clear {
     background: #1e293b; color: #fff; border: 1px solid var(--border);
-    border-radius: 13px; padding: 0 15px; font-weight: 800; cursor: pointer;
+    border-radius: 14px; padding: 0 18px; font-size: 16px; font-weight: 800; cursor: pointer;
   }
   .section-box {
-    background: var(--glass); backdrop-filter: blur(12px);
-    border: 1px solid var(--border); border-radius: 18px;
-    padding: 16px; margin-bottom: 22px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    background: var(--glass);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 18px; margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   }
-  .section-box.vip-swirl { border-color: rgba(251, 191, 36, 0.4); background: linear-gradient(145deg, rgba(24,28,52,0.9), rgba(14,17,32,0.94)); }
+  .section-box.vip-swirl { border-color: rgba(251, 191, 36, 0.45); background: linear-gradient(145deg, #161b34, #0d1122); }
   .sec-title {
-    font-size: 17px; font-weight: 800; margin-bottom: 12px;
+    font-size: 18px; font-weight: 800; margin-bottom: 14px;
     display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 9px; gap: 8px; flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; gap: 8px; flex-wrap: wrap;
   }
-  .sec-tag { font-size: 11px; background: rgba(0,242,254,0.15); color: var(--cyan); padding: 3px 10px; border-radius: 8px; font-weight: 700; }
-  .sec-tag.gold { background: rgba(251,191,36,0.18); color: var(--gold); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .sec-tag { font-size: 11.5px; background: rgba(0,242,254,0.16); color: var(--cyan); padding: 4px 11px; border-radius: 8px; font-weight: 700; }
+  .sec-tag.gold { background: rgba(251,191,36,0.2); color: var(--gold); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .pill-btn {
-    background: rgba(23, 31, 54, 0.92); color: #cbd5e1; border: 1px solid var(--border);
-    padding: 7px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    background: var(--glass2); color: #cbd5e1; border: 1px solid var(--border);
+    padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
   }
   .pill-btn.active { background: linear-gradient(135deg, #00f2fe, #4facfe); color: #04070d; border-color: transparent; box-shadow: 0 4px 12px rgba(0,242,254,0.3); }
   .pill-btn.pink.active { background: linear-gradient(135deg, #ff2a85, #a855f7); color: #fff; box-shadow: 0 4px 12px rgba(255,42,133,0.35); }
-  .sym-grid { display: flex; flex-wrap: wrap; gap: 6px; max-height: 185px; overflow-y: auto; padding: 4px 2px; }
+  .sym-grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 2px; }
   .sym-chip {
-    background: #131b31; border: 1px solid rgba(56, 189, 248, 0.28); color: #fff;
-    padding: 6px 11px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    background: #141d35; border: 1px solid rgba(56, 189, 248, 0.32); color: #fff;
+    padding: 9px 14px; border-radius: 11px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.15s;
   }
   .sym-chip:hover { background: var(--cyan); color: #04070d; transform: scale(1.06); }
-  .font-list { display: flex; flex-direction: column; gap: 9px; }
+  .font-list { display: flex; flex-direction: column; gap: 12px; }
   .font-row {
     display: flex; align-items: center; justify-content: space-between;
-    background: var(--glass2); border: 1px solid rgba(255,255,255,0.08);
-    padding: 11px 14px; border-radius: 13px; gap: 10px; transition: 0.2s;
+    background: var(--glass2); border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 16px; border-radius: 14px; gap: 12px; transition: 0.2s;
   }
-  .font-row:hover { border-color: var(--blue); }
+  .bio-card {
+    display: flex; flex-direction: column;
+    background: var(--glass2); border: 1px solid rgba(255,255,255,0.12);
+    padding: 16px; border-radius: 15px; gap: 12px;
+  }
   .font-info { overflow: hidden; flex: 1; }
-  .font-label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 2px; }
-  .font-out { font-size: 16px; font-weight: 600; color: #fff; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
-  .bio-out { font-size: 13.5px; font-weight: 500; color: #f1f5f9; white-space: pre-line; line-height: 1.5; }
+  .font-label { font-size: 11.5px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .font-out { font-size: 17px; font-weight: 600; color: #fff; overflow-x: auto; white-space: nowrap; padding-bottom: 3px; }
+  .bio-out { font-size: 15px; font-weight: 500; color: #f8fafc; white-space: pre-line; line-height: 1.65; }
   .copy-btn {
     background: linear-gradient(135deg, #00f2fe, #4facfe); color: #04070d;
-    border: none; padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    border: none; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; flex-shrink: 0;
   }
+  .copy-btn.full { width: 100%; padding: 11px; font-size: 13.5px; }
   .copy-btn.copied { background: var(--green); color: #fff; }
   .load-more-btn {
-    width: 100%; margin-top: 12px; padding: 12px; border-radius: 12px;
-    border: 1px dashed var(--cyan); background: rgba(0, 242, 254, 0.09);
-    color: var(--cyan); font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.2s;
+    width: 100%; margin-top: 14px; padding: 14px; border-radius: 13px;
+    border: 2px dashed var(--cyan); background: rgba(0, 242, 254, 0.1);
+    color: var(--cyan); font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.2s;
   }
-  .load-more-btn:hover { background: rgba(0, 242, 254, 0.2); }
+  .load-more-btn:hover { background: rgba(0, 242, 254, 0.22); }
   .diy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .diy-preview { background: #070b14; border: 1px dashed var(--cyan); padding: 12px; border-radius: 11px; text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-  .ad-slot { background: rgba(10,14,26,0.8); border: 1px dashed #334155; border-radius: 12px; padding: 14px; text-align: center; color: var(--muted); font-size: 12px; margin: 16px 0; }
+  .diy-preview { background: #070b14; border: 1px dashed var(--cyan); padding: 14px; border-radius: 12px; text-align: center; font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+  .ad-slot { background: rgba(10,14,26,0.85); border: 1px dashed #334155; border-radius: 12px; padding: 14px; text-align: center; color: var(--muted); font-size: 12px; margin: 16px 0; }
   #toast {
     position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
     background: linear-gradient(135deg, #10b981, #059669); color: #fff;
-    padding: 10px 24px; border-radius: 30px; font-weight: 800; font-size: 14px;
+    padding: 11px 26px; border-radius: 30px; font-weight: 800; font-size: 14px;
     box-shadow: 0 6px 24px rgba(16,185,129,0.5); opacity: 0; pointer-events: none; transition: 0.3s; z-index: 999;
   }
   #toast.show { opacity: 1; bottom: 32px; }
@@ -181,11 +185,12 @@
 <div class="container">
   <div class="sticky-input">
     <div class="input-wrap">
-      <input type="text" id="mainInput" placeholder="Type name here (e.g. TimePass, Sandeep, Angel)..." value="TimePass" oninput="refreshAllOutputs()">
+      <input type="text" id="mainInput" placeholder="Create Name here (e.g. Sandeep, Angel, Jatt)..." value="Create Name" oninput="refreshAllOutputs()">
       <button class="btn-clear" onclick="clearInput()">✕</button>
     </div>
   </div>
   <div class="ad-slot">Advertisement Space (Paste Adsterra / AdSense Banner Code Here)</div>
+
   <div class="section-box vip-swirl" id="sec-swirl">
     <div class="sec-title">
       <span>⚡ Ultra-Heavy & Rare Swirl Names (TikTok / IG / FF)</span>
@@ -194,6 +199,7 @@
     <div class="font-list" id="swirlList"></div>
     <button class="load-more-btn" style="border-color:#fbbf24; color:#fbbf24;" onclick="renderSwirlNames(true)">✨ Generate +10 More Rare Swirl Combinations</button>
   </div>
+
   <div class="section-box" id="sec-symbols">
     <div class="sec-title">
       <span>🌍 World's All Symbols Vault (Tap Symbol to Add to Name)</span>
@@ -210,6 +216,7 @@
     </div>
     <div class="sym-grid" id="symGrid"></div>
   </div>
+
   <div class="section-box" id="sec-names">
     <div class="sec-title">
       <span>🔥 100+ Stylish, Gun & Pro Gaming Names</span>
@@ -226,10 +233,11 @@
     <div class="font-list" id="fontList"></div>
     <button class="load-more-btn" onclick="generateNamesBatch(50, true)">🔄 Generate +50 More Unlimited Unique Names</button>
   </div>
+
   <div class="section-box" id="sec-bios">
     <div class="sec-title">
       <span>👑 World's All-in-One Unlimited VIP Bios</span>
-      <span class="sec-tag">Boys & Girls Separate</span>
+      <span class="sec-tag">Full Big View</span>
     </div>
     <div class="filter-bar" id="bioGenderBar">
       <button class="pill-btn active" onclick="setBioGender('boys', this)">👦 Boys Bios</button>
@@ -248,6 +256,7 @@
     <div class="font-list" id="bioList"></div>
     <button class="load-more-btn" onclick="generateMoreUnlimitedBios()">✨ Generate +15 More Unlimited Bios in This Category</button>
   </div>
+
   <div class="section-box" id="sec-invisible">
     <div class="sec-title">
       <span>👻 Invisible Blank Text Generator (Separate Pro Tool)</span>
@@ -273,10 +282,11 @@
           <span class="font-label">3. WhatsApp / Instagram Empty Blank Message (12 Lines)</span>
           <div class="font-out">[ Send Totally Blank Message to Shock Friends ]</div>
         </div>
-        <button class="copy-btn" onclick="copyText('⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀\n⠀', this)">COPY BLANK MSG</button>
+        <button class="copy-btn" onclick="copyBlankMsg(this)">COPY BLANK MSG</button>
       </div>
     </div>
   </div>
+
   <div class="section-box" id="sec-diy">
     <div class="sec-title">
       <span>🛠️ Custom DIY Name & Gun/Symbol Mixer</span>
@@ -306,46 +316,61 @@
         <option value="">Right: None</option>
       </select>
     </div>
-    <div class="diy-preview" id="diyPreview">✍͜͡● TimePass ✍͜͡●</div>
-    <button class="copy-btn" style="width:100%; padding:11px;" onclick="copyText(document.getElementById('diyPreview').innerText, this)">COPY CUSTOM DIY NAME</button>
+    <div class="diy-preview" id="diyPreview">✍͜͡● Create Name ✍͜͡●</div>
+    <button class="copy-btn full" onclick="copyText(document.getElementById('diyPreview').innerText, this)">COPY CUSTOM DIY NAME</button>
   </div>
+
   <div class="section-box" id="sec-uid">
     <div class="sec-title">
       <span>🆔 UID Decorator, Text Repeater & QR/Love Tools</span>
       <span class="sec-tag">All-in-One Extras</span>
     </div>
-    <input type="text" id="uidInput" placeholder="Enter BGMI/FF UID (e.g. 5123456789)..." value="5123456789" oninput="renderUID()" style="margin-bottom:10px;">
-    <div class="font-list" id="uidList" style="margin-bottom:16px;"></div>
+    <input type="text" id="uidInput" placeholder="Enter BGMI/FF UID (e.g. 5123456789)..." value="5123456789" oninput="renderUID()" style="margin-bottom:12px;">
+    <div class="font-list" id="uidList" style="margin-bottom:18px;"></div>
     <div class="diy-grid">
       <input type="text" id="repWord" value="🦋 Love You ❤️ " placeholder="Text/Emoji to repeat...">
       <input type="number" id="repCount" value="25" min="1" max="1000" placeholder="Count">
     </div>
-    <button class="copy-btn" style="width:100%; padding:10px; margin-bottom:14px;" onclick="runRepeater()">🔁 GENERATE & COPY REPEATED TEXT</button>
-    <div style="text-align:center; margin-bottom:12px;">
-      <img id="qrImg" src="https://qrserver.com" alt="QR Code" style="border-radius:10px; border:3px solid #fff;">
+    <button class="copy-btn full" style="margin-bottom:18px;" onclick="runRepeater()">🔁 GENERATE & COPY REPEATED TEXT</button>
+    <div style="text-align:center; margin-bottom:14px;">
+      <img id="qrImg" src="https://qrserver.com" alt="QR Code" style="border-radius:12px; border:4px solid #fff;">
     </div>
     <div class="diy-grid">
       <input type="text" id="name1" placeholder="Boy Name" value="Deep">
       <input type="text" id="name2" placeholder="Girl Name" value="Simran">
     </div>
-    <button class="copy-btn" style="width:100%; padding:10px;" onclick="calcLove()">❤️ CHECK LOVE % SCORE</button>
-    <div id="loveRes" style="text-align:center; font-weight:800; font-size:16px; color:#ff2a85; margin-top:8px;"></div>
+    <button class="copy-btn full" onclick="calcLove()">❤️ CHECK LOVE % SCORE</button>
+    <div id="loveRes" style="text-align:center; font-weight:800; font-size:17px; color:#ff2a85; margin-top:10px;"></div>
   </div>
   <div class="ad-slot">Advertisement Space (Paste Adsterra Native / Banner Code Here)</div>
 </div>
 <div id="toast">✅ Copied to Clipboard!</div>
+
 <script>
 const overMarks = ['ᷝ','ⷨ','ᷴ','ᷣ','ͭ','ͦ','ͥ','ͧ','ͬ','⃜','͢','⃪'];
 const flagBoxes = {a:'🇦',b:'🇧',c:'🇨',d:'🇩',e:'🇪',f:'🇫',g:'🇬',h:'🇭',i:'🇮',j:'🇯',k:'🇰',l:'🇱',m:'🇲',n:'🇳',o:'🇴',p:'🇵',q:'🇶',r:'🇷',s:'🇸',t:'🇹',u:'🇺',v:'🇻',w:'🇼',x:'🇽',y:'🇾',z:'🇿'};
 const boldSerif = {a:'𝐚',b:'𝐛',c:'𝐜',d:'𝐝',e:'𝐞',f:'𝐟',g:'𝐠',h:'𝐡',i:'𝐢',j:'𝐣',k:'𝐤',l:'𝐥',m:'𝐦',n:'𝐧',o:'𝐨',p:'𝐩',q:'𝐪',r:'𝐫',s:'𝐬',t:'𝐭',u:'𝐮',v:'𝐯',w:'𝐰',x:'𝐱',y:'𝐲',z:'𝐳',A:'𝐀',B:'𝐁',C:'𝐂',D:'𝐃',E:'𝐄',F:'𝐅',G:'𝐆',H:'𝐇',I:'𝐈',J:'𝐉',K:'𝐊',L:'𝐋',M:'𝐌',N:'𝐍',O:'𝐎',P:'𝐏',Q:'𝐐',R:'𝐑',S:'𝐒',T:'𝐓',U:'𝐔',V:'𝐕',W:'𝐖',X:'𝐗',Y:'𝐘',Z:'𝐙'};
+
+function copyRow(btn) {
+  const target = btn.parentElement.querySelector('.copy-target');
+  if (target) copyText(target.innerText, btn);
+}
+
+function copyBlankMsg(btn) {
+  const nl = String.fromCharCode(10);
+  const blank = Array(12).fill('⠀').join(nl);
+  copyText(blank, btn);
+}
+
 function makeStackedWord(word) {
-  return word.split('').map((ch, idx) => {
+  return word.split('').map(function(ch, idx) {
     const b = boldSerif[ch] || ch;
     return /[a-zA-Z]/.test(ch) ? b + overMarks[idx % overMarks.length] : b;
   }).join('');
 }
-function renderSwirlNames(append = false) {
-  const raw = document.getElementById('mainInput').value.trim() || 'TimePass';
+
+function renderSwirlNames(append) {
+  const raw = document.getElementById('mainInput').value.trim() || 'Create Name';
   const half = Math.ceil(raw.length / 2);
   const part1 = raw.slice(0, half);
   const part2 = raw.slice(half) || raw;
@@ -354,30 +379,26 @@ function renderSwirlNames(append = false) {
   const stackedP1 = makeStackedWord(part1);
   const stackedP2 = makeStackedWord(part2);
   const patterns = [
-    `✍͜͡●${firstFlag}⃪${stackedP1}▬▬▬${stackedP2}✍͜͡●`,
-    `✍͜͡●${stackedFull}✍͜͡●`,
-    `꧁༒✍͜͡●${stackedP1}═══${stackedP2}●͜͡✍༒꧂`,
-    `༄ᶦᶰᵈ᭄✍͜͡●${stackedFull}●͜͡✍࿐`,
-    `♛✍͜͡●${firstFlag}⃪${stackedFull}●͜͡✍♛`,
-    `★彡✍͜͡●${stackedP1}───${stackedP2}●͜͡✍彡★`,
-    `亗『✍͜͡●${stackedFull}●͜͡✍』亗`,
-    `🦋✍͜͡●${stackedP1}♡${stackedP2}●͜͡✍🦋`,
-    `︻デ═一✍͜͡●${stackedFull}●͜͡✍`,
-    `☬✍͜͡●${stackedP1}▬▬▬${stackedP2}●͜͡✍☬`
+    '✍͜͡●' + firstFlag + '⃪' + stackedP1 + '▬▬▬' + stackedP2 + '✍͜͡●',
+    '✍͜͡●' + stackedFull + '✍͜͡●',
+    '꧁༒✍͜͡●' + stackedP1 + '═══' + stackedP2 + '●͜͡✍༒꧂',
+    '༄ᶦᶰᵈ᭄✍͜͡●' + stackedFull + '●͜͡✍࿐',
+    '♛✍͜͡●' + firstFlag + '⃪' + stackedFull + '●͜͡✍♛',
+    '★彡✍͜͡●' + stackedP1 + '───' + stackedP2 + '●͜͡✍彡★',
+    '亗『✍͜͡●' + stackedFull + '●͜͡✍』亗',
+    '🦋✍͜͡●' + stackedP1 + '♡' + stackedP2 + '●͜͡✍🦋',
+    '︻デ═一✍͜͡●' + stackedFull + '●͜͡✍',
+    '☬✍͜͡●' + stackedP1 + '▬▬▬' + stackedP2 + '●͜͡✍☬'
   ];
   const list = document.getElementById('swirlList');
   if (!append) list.innerHTML = '';
-  const html = patterns.map((p, i) => `
-    <div class="font-row">
-      <div class="font-info">
-        <span class="font-label">Rare Swirl Combo #${i + 1}</span>
-        <div class="font-out">${p}</div>
-      </div>
-      <button class="copy-btn" onclick="copyText('${p.replace(/'/g, "\\'")}', this)">COPY</button>
-    </div>
-  `).join('');
+  const startIdx = list.children.length;
+  const html = patterns.map(function(p, i) {
+    return '<div class="font-row"><div class="font-info"><span class="font-label">Rare Swirl Combo #' + (startIdx + i + 1) + '</span><div class="font-out copy-target">' + p + '</div></div><button class="copy-btn" onclick="copyRow(this)">COPY</button></div>';
+  }).join('');
   list.insertAdjacentHTML('beforeend', html);
 }
+
 const symbolVault = {
   swirls: ['✍͜͡●','●͜͡✍','꧁','꧂','༒','☬','༄ᶦᶰᵈ᭄','࿐','亗','『','』','【','】','༺','༻','ཌ','ད','么','乡','乂','×͜×','╰‿╯','๖ۣۜZ','★彡','彡★','▬▬▬','═══'],
   guns: ['︻デ═一','▄︻̷̿┻̿═━一','︻╦╤─','──╤╦︻','╾━╤デ╦︻','⌐╦╦═─','▄︻テ══━一💥','⌖','⚔️','🗡️','☠︎','💣','💥','🔫','🛡️'],
@@ -387,22 +408,25 @@ const symbolVault = {
   aesthetic: ['🦋','✿','❀','❁','✾','🌸','🌷','🌹','🌺','🌻','🎀','🌙','💫','ʚĭɞ','🍓','🧸','✨','🌈','🕊️'],
   badges: ['ⓥ','✔','☑','✅','™','®','©','ᵒᵖ','ᴳᵒᵈ','ʸᵗ','ᶠᶠ','ᴹᵛᴾ','ᴵᴺᴰ','ᴾᴿᴼ']
 };
+
 function renderSymbols(cat, btn) {
   if (btn) {
-    document.querySelectorAll('#symFilters .pill-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#symFilters .pill-btn').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
   }
   const grid = document.getElementById('symGrid');
-  grid.innerHTML = symbolVault[cat].map(s => `
-    <button class="sym-chip" onclick="appendSymbol('${s}')">${s}</button>
-  `).join('');
+  grid.innerHTML = symbolVault[cat].map(function(s) {
+    return '<button class="sym-chip" onclick="appendSymbol(this.innerText)">' + s + '</button>';
+  }).join('');
 }
+
 function appendSymbol(sym) {
   const inp = document.getElementById('mainInput');
   inp.value = inp.value + sym;
   refreshAllOutputs();
   copyText(inp.value);
 }
+
 const fontMaps = [
   { name: 'Bold Serif', map: boldSerif },
   { name: 'Bold Italic', map: {a:'𝙖',b:'𝙗',c:'𝙘',d:'𝙙',e:'𝙚',f:'𝙛',g:'𝙜',h:'𝙝',i:'𝙞',j:'𝙟',k:'𝙠',l:'𝙡',m:'𝙢',n:'𝙣',o:'𝙤',p:'𝙥',q:'𝙦',r:'𝙧',s:'𝙨',t:'𝙩',u:'𝙪',v:'𝙫',w:'𝙬',x:'𝙭',y:'𝙮',z:'𝙯',A:'𝘼',B:'𝘽',C:'𝘾',D:'𝘿',E:'𝙀',F:'𝙁',G:'𝙂',H:'𝙃',I:'𝙄',J:'𝙅',K:'𝙆',L:'𝙇',M:'𝙈',N:'𝙉',O:'𝙊',P:'𝙋',Q:'𝙌',R:'𝙍',S:'𝙎',T:'𝙏',U:'𝙐',V:'𝙑',W:'𝙒',X:'𝙓',Y:'𝙔',Z:'𝙕'} },
@@ -413,6 +437,7 @@ const fontMaps = [
   { name: 'Bubble Circle', map: {a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ',A:'Ⓐ',B:'Ⓑ',C:'Ⓒ',D:'Ⓓ',E:'Ⓔ',F:'Ⓕ',G:'Ⓖ',H:'Ⓗ',I:'Ⓘ',J:'Ⓙ',K:'Ⓚ',L:'Ⓛ',M:'Ⓜ',N:'Ⓝ',O:'Ⓞ',P:'Ⓟ',Q:'Ⓠ',R:'Ⓡ',S:'Ⓢ',T:'Ⓣ',U:'Ⓤ',V:'Ⓥ',W:'Ⓦ',X:'Ⓧ',Y:'Ⓨ',Z:'Ⓩ'} },
   { name: 'Square Box', map: {a:'🅰',b:'🅱',c:'🅲',d:'🅳',e:'🅴',f:'🅵',g:'🅶',h:'🅷',i:'🅸',j:'🅹',k:'🅺',l:'🅻',m:'🅼',n:'🅽',o:'🅾',p:'🅿',q:'🆀',r:'🆁',s:'🆂',t:'🆃',u:'🆄',v:'🆅',w:'🆆',x:'🆇',y:'🆈',z:'🆉',A:'🅰',B:'🅱',C:'🅲',D:'🅳',E:'🅴',F:'🅵',G:'🅶',H:'🅷',I:'🅸',J:'🅹',K:'🅺',L:'🅻',M:'🅼',N:'🅽',O:'🅾',P:'🅿',Q:'🆀',R:'🆁',S:'🆂',T:'🆃',U:'🆄',V:'🆅',W:'🆆',X:'🆇',Y:'🆈',Z:'🆉'} }
 ];
+
 const templatesByCat = {
   guns: [
     ['︻デ═一 ', ''], ['▄︻̷̿┻̿═━一 ', ''], ['︻╦╤─ ', ' ──╤╦︻'], ['╾━╤デ╦︻ ', ''],
@@ -440,25 +465,29 @@ const templatesByCat = {
     ['🦁 ', ' 🦁'], ['🚜 ᴊᴀᴛᴛ ʟɪғᴇ ', ' 🚜'], ['⚔️ ᴋʜᴀʟꜱᴀ ', ' ⚔️']
   ]
 };
+
 let currentNameCat = 'all';
 let totalRenderedNames = 0;
+
 function applyMap(str, map) {
-  return str.split('').map(c => map[c] || map[c.toLowerCase()] || c).join('');
+  return str.split('').map(function(c) { return map[c] || map[c.toLowerCase()] || c; }).join('');
 }
+
 function setNameCat(cat, btn) {
   currentNameCat = cat;
-  document.querySelectorAll('#nameFilters .pill-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#nameFilters .pill-btn').forEach(function(b) { b.classList.remove('active'); });
   btn.classList.add('active');
   document.getElementById('fontList').innerHTML = '';
   totalRenderedNames = 0;
   generateNamesBatch(110, false);
 }
-function generateNamesBatch(count, randomMode = false) {
-  const raw = document.getElementById('mainInput').value.trim() || 'TimePass';
+
+function generateNamesBatch(count, randomMode) {
+  const raw = document.getElementById('mainInput').value.trim() || 'Create Name';
   const list = document.getElementById('fontList');
   let pool = [];
   if (currentNameCat === 'all') {
-    pool = [...templatesByCat.guns, ...templatesByCat.boys, ...templatesByCat.girls, ...templatesByCat.gaming, ...templatesByCat.punjabi];
+    pool = templatesByCat.guns.concat(templatesByCat.boys, templatesByCat.girls, templatesByCat.gaming, templatesByCat.punjabi);
   } else {
     pool = templatesByCat[currentNameCat];
   }
@@ -468,21 +497,14 @@ function generateNamesBatch(count, randomMode = false) {
     const fm = fontMaps[randomMode ? Math.floor(Math.random() * fontMaps.length) : (idx % fontMaps.length)];
     const tpl = pool[randomMode ? Math.floor(Math.random() * pool.length) : (idx % pool.length)];
     const styled = applyMap(raw, fm.map);
-    const finalName = `${tpl[0]}${styled}${tpl[1]}`;
-    html += `
-      <div class="font-row">
-        <div class="font-info">
-          <span class="font-label">#${idx + 1} • ${fm.name} Style</span>
-          <div class="font-out">${finalName}</div>
-        </div>
-        <button class="copy-btn" onclick="copyText('${finalName.replace(/'/g, "\\'")}', this)">COPY</button>
-      </div>
-    `;
+    const finalName = tpl[0] + styled + tpl[1];
+    html += '<div class="font-row"><div class="font-info"><span class="font-label">#' + (idx + 1) + ' • ' + fm.name + ' Style</span><div class="font-out copy-target">' + finalName + '</div></div><button class="copy-btn" onclick="copyRow(this)">COPY</button></div>';
   }
   list.insertAdjacentHTML('beforeend', html);
   totalRenderedNames += count;
-  document.getElementById('nameCounterTag').innerText = `${totalRenderedNames} Names Loaded`;
+  document.getElementById('nameCounterTag').innerText = totalRenderedNames + ' Names Loaded';
 }
+
 const bioParts = {
   boys: {
     attitude: [
@@ -569,66 +591,51 @@ const bioParts = {
     ]
   }
 };
+
 let currentBioGender = 'boys';
 let currentBioMood = 'attitude';
+
 function setBioGender(g, btn) {
   currentBioGender = g;
-  document.querySelectorAll('#bioGenderBar .pill-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#bioGenderBar .pill-btn').forEach(function(b) { b.classList.remove('active'); });
   btn.classList.add('active');
   document.getElementById('bioList').innerHTML = '';
   generateMoreUnlimitedBios();
 }
+
 function setBioMood(m, btn) {
   currentBioMood = m;
-  document.querySelectorAll('#bioMoodBar .pill-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#bioMoodBar .pill-btn').forEach(function(b) { b.classList.remove('active'); });
   btn.classList.add('active');
   document.getElementById('bioList').innerHTML = '';
   generateMoreUnlimitedBios();
 }
+
 function generateMoreUnlimitedBios() {
   const parts = bioParts[currentBioGender][currentBioMood];
   const list = document.getElementById('bioList');
+  const nl = String.fromCharCode(10);
   let html = '';
   for (let i = 0; i < 15; i++) {
     const l1 = parts[0][Math.floor(Math.random() * parts[0].length)];
     const l2 = parts[1][Math.floor(Math.random() * parts[1].length)];
     const l3 = parts[2][Math.floor(Math.random() * parts[2].length)];
-    const fullBio = `${l1}\n${l2}\n${l3}`;
-    html += `
-      <div class="font-row">
-        <div class="font-info">
-          <div class="bio-out">${fullBio}</div>
-        </div>
-        <button class="copy-btn" onclick="copyText(\`${fullBio}\`, this)">COPY</button>
-      </div>
-    `;
+    const fullBio = l1 + nl + l2 + nl + l3;
+    html += '<div class="bio-card"><div class="bio-out copy-target">' + fullBio + '</div><button class="copy-btn full" onclick="copyRow(this)">COPY THIS VIP BIO</button></div>';
   }
   list.insertAdjacentHTML('beforeend', html);
 }
+
 function updateDIY() {
-  const raw = document.getElementById('mainInput').value.trim() || 'TimePass';
+  const raw = document.getElementById('mainInput').value.trim() || 'Create Name';
   const l = document.getElementById('leftSym').value;
   const r = document.getElementById('rightSym').value;
-  document.getElementById('diyPreview').innerText = `${l} ${applyMap(raw, fontMaps[1].map)} ${r}`.trim();
+  document.getElementById('diyPreview').innerText = (l + ' ' + applyMap(raw, fontMaps[1].map) + ' ' + r).trim();
 }
+
 function renderUID() {
   const uid = document.getElementById('uidInput').value.trim() || '5123456789';
   const d1 = {'0':'𝟎','1':'𝟏','2':'𝟐','3':'𝟑','4':'𝟒','5':'𝟓','6':'𝟔','7':'𝟕','8':'𝟖','9':'𝟗'};
   const d2 = {'0':'𝟘','1':'𝟙','2':'𝟚','3':'𝟛','4':'𝟜','5':'𝟝','6':'𝟞','7':'𝟟','8':'𝟠','9':'𝟡'};
   const d3 = {'0':'⓪','1':'①','2':'②','3':'③','4':'④','5':'⑤','6':'⑥','7':'⑦','8':'⑧','9':'⑨'};
-  const f1 = uid.split('').map(c => d1[c]||c).join('');
-  const f2 = uid.split('').map(c => d2[c]||c).join('');
-  const f3 = uid.split('').map(c => d3[c]||c).join('');
-  const items = [
-    `🆔 𝐔𝐈𝐃 ➔ ${f1}`, `亗 𝐆𝐀𝐌𝐄 𝐈𝐃 亗 ➢ ${f2}`,
-    `『UID』 ${f3}`, `︻デ═一 𝐔𝐈𝐃 ➔ ${f1}`
-  ];
-  document.getElementById('uidList').innerHTML = items.map(it => `
-    <div class="font-row">
-      <div class="font-out">${it}</div>
-      <button class="copy-btn" onclick="copyText('${it}', this)">COPY</button>
-    </div>
-  `).join('');
-}
-function runRepeater() {
-  
+  const f1 = uid.split('').map
