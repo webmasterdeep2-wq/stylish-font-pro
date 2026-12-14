@@ -596,6 +596,40 @@ topBadgeFix.innerHTML = `
   }
 `;
 document.head.appendChild(topBadgeFix);
+var baseSwirlLeft = ['✍͜͡●','✍͜͡☆','✍͜͡♡','✍͜͡♛','✍͜͡☬','✍͜͡✿','✍͜͡⚡','✍͜͡★','✍͜͡🦋','✍͜͡🔥','꧁','꧁༒','꧁༒☬','꧁☆','꧁✿','꧁♡','༺','༺❀','༺ཌ༈','『','【','〖','〔','《','〈','★彡','•.¸♡','★·.·´¯`·.·★','╔═══❖','◥▬▭','◦•●◉✿','••¤(`×[¤','—(••÷[','•?((¯°·._.•','ıllıllı','◄◈►','༄ᶦᶰᵈ᭄','亗','么・','×͜×','╰‿╯','๖ۣۜZ','♛','👑','⚡','🔥','💎','🦋','🌸','☬','༒','★','☆','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰'];
+var baseSwirlRight = ['●͜͡✍','☆͜͡✍','♡͜͡✍','♛͜͡✍','☬͜͡✍','✿͜͡✍','⚡͜͡✍','★͜͡✍','🦋͜͡✍','🔥͜͡✍','꧂','༒꧂','☬༒꧂','☆꧂','✿꧂','♡꧂','༻','❀༻','༈ད༻','』','】','〗','〕','》','〉','彡★','♡¸.•','★·.·´¯`·.·★','❖═══╗','▭▬◤','✿◉●•◦','¤]×´)¤••',']÷••)—','•._.·°¯))؟•','ıllıllı','◄◈►','࿐','亗','乡','×͜×','╰‿╯','๖ۣۜZ','♛','👑','⚡','🔥','💎','🦋','🌸','☬','༒','★','☆','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰'];
+var midConnectors = ['▬▬▬','═══','───','•••','···','⋆⋆⋆','❖❖❖','♡','★','⚡','☬','✿','🦋','🔥','👑','༒','✦','◈','◇','◆','▄︻̷̿┻̿═━一','︻デ═一','⚔️','☠︎','ᷝ','ⷨ','ᷴ','ᷣ','ͭ','ͦ','ͥ','ͧ','ͬ','⃜','͢','⃪'];
+
+var all600Swirls = [].concat(baseSwirlLeft, baseSwirlRight, midConnectors);
+for (var i = 0; i < baseSwirlLeft.length; i++) {
+  for (var j = 0; j < 10; j++) {
+    var m = midConnectors[(i + j) % midConnectors.length];
+    var r = baseSwirlRight[(i + j) % baseSwirlRight.length];
+    all600Swirls.push(baseSwirlLeft[i] + m + r);
+    if (all600Swirls.length >= 620) break;
+  }
+  if (all600Swirls.length >= 620) break;
+}
+
+function load600Swirls() {
+  var wrap = document.querySelector('.swrap');
+  if (!wrap) return;
+  wrap.style.maxHeight = '320px';
+  wrap.style.overflowY = 'auto';
+  wrap.innerHTML = all600Swirls.map(function(s) {
+    return '<button class="sym" onclick="addS(\'' + s.replace(/'/g, "\\'") + '\')">' + s + '</button>';
+  }).join('');
+}
+
+setTimeout(function() {
+  load600Swirls();
+  document.querySelectorAll('.tabs .tab').forEach(function(t) {
+    if (t.innerText.indexOf('Swirls') !== -1) {
+      t.innerText = '✍͜͡● Swirls (600+)';
+      t.addEventListener('click', function() { setTimeout(load600Swirls, 20); });
+    }
+  });
+}, 650);
 
 </script>
 </body>
