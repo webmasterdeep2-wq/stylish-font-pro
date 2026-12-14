@@ -513,6 +513,9 @@ setTimeout(function(){
     bar.appendChild(btn);
   }
 }, 150);
+var fixEven = document.createElement('style');
+fixEven.innerHTML = 'body:has(#lightThemeStyle) .row:nth-child(even), body:has(#lightThemeStyle) .brow:nth-child(even) { background: #ffffff !important; }';
+document.head.appendChild(fixEven);
 
 </script>
 </body>
