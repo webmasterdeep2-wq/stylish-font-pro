@@ -444,7 +444,23 @@ function clrAll() { document.getElementById('inp').value = ''; runAll(); }
 shSym('swirls');
 runAll();
 mkBio(500);
-mkUID();var hd = document.querySelector('header');
+mkUID();// 1. Luxury Unified Royal Background & Glass Cards
+var st = document.createElement('style');
+st.innerHTML = 'body{background:radial-gradient(circle at 50% 0%,#1e1136 0%,#090a14 45%,#06070d 100%)!important;} header{background:transparent!important;border-bottom:1px solid rgba(251,191,36,0.2)!important;} .nav,.sticky,.sbar,.tabs{background:rgba(13,16,33,0.88)!important;backdrop-filter:blur(10px);border-color:rgba(255,255,255,0.08)!important;} .row,.brow{background:rgba(20,24,46,0.55)!important;border-bottom:1px solid rgba(255,255,255,0.06)!important;} .row:nth-child(even),.brow:nth-child(even){background:rgba(28,33,62,0.45)!important;}';
+document.head.appendChild(st);
+
+// 2. Fix Box Error in #1 Viral Swirl
+setTimeout(function(){
+  var firstRow = document.querySelector('#swList .rtxt');
+  var firstBtn = document.querySelector('#swList .bcopy');
+  if (firstRow && firstBtn) {
+    var val = document.getElementById('inp').value || 'Create Text';
+    var cleanSwirl = '✍͜͡● 𝐂𝐫𝐞𝐚𝐭𝐞 𝐓𝐞𝐱𝐭 ✍͜͡●'.replace('𝐂𝐫𝐞𝐚𝐭𝐞 𝐓𝐞𝐱𝐭', val);
+    firstRow.innerText = cleanSwirl;
+    firstBtn.setAttribute('onclick', "cp('" + cleanSwirl.replace(/'/g, "\\'") + "', this)");
+  }
+}, 200);
+var hd = document.querySelector('header');
 if (hd) {
   var lv = document.createElement('div');
   lv.style.cssText = 'margin-bottom:10px;';
