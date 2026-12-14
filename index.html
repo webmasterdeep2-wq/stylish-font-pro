@@ -565,6 +565,37 @@ setTimeout(function() {
     };
   }
 }, 500);
+document.body.classList.add('light-mode');
+setTimeout(function() {
+  var b = document.getElementById('themeBtn');
+  if (b) {
+    b.innerText = '🌙 Dark Mode';
+    b.style.background = '#0f172a';
+    b.style.color = '#ffffff';
+  }
+}, 550);
+
+var topBadgeFix = document.createElement('style');
+topBadgeFix.innerHTML = `
+  body.light-mode .badge, body.light-mode .opill {
+    background: #fef3c7 !important;
+    border: 1.5px solid #d97706 !important;
+    -webkit-text-fill-color: #92400e !important;
+    color: #92400e !important;
+    box-shadow: 0 2px 6px rgba(217,119,6,0.18) !important;
+  }
+  body.light-mode header h1 {
+    background: linear-gradient(135deg, #0f172a, #6d28d9, #be185d) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  body.light-mode header .sub {
+    -webkit-text-fill-color: #1e293b !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+  }
+`;
+document.head.appendChild(topBadgeFix);
 
 </script>
 </body>
