@@ -708,6 +708,15 @@ if (typeof instBtn !== 'undefined') {
     }
   };
 }
+// Hide button ONLY when opened inside the Installed Phone App (Standalone Mode)
+function checkAppMode() {
+  var inInstalledApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (inInstalledApp && typeof instBtn !== 'undefined') {
+    instBtn.style.display = 'none';
+  }
+}
+checkAppMode();
+setInterval(checkAppMode, 500);
 
 </script>
 </body>
