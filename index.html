@@ -630,6 +630,36 @@ setTimeout(function() {
     }
   });
 }, 650);
+var mLink = document.createElement('link');
+mLink.rel = 'manifest';
+mLink.href = '/manifest.json';
+document.head.appendChild(mLink);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(function(){});
+}
+
+var deferredPrompt;
+var instBtn = document.createElement('button');
+instBtn.innerText = '📲 Install App';
+instBtn.style.cssText = 'display:none;position:fixed;bottom:22px;right:16px;z-index:9999;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:11px 18px;border-radius:30px;font-weight:900;font-size:13.5px;box-shadow:0 6px 20px rgba(16,185,129,0.5);cursor:pointer;';
+document.body.appendChild(instBtn);
+
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  instBtn.style.display = 'block';
+});
+
+instBtn.addEventListener('click', function() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function() {
+      instBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+  }
+});
 
 </script>
 </body>
