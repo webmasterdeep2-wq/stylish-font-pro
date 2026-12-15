@@ -930,6 +930,31 @@ setTimeout(function() {
   }, 450);
 })();
 </script>
+<script>
+(function() {
+  var oldHub = document.getElementById('bgmiProHub');
+  if (oldHub) oldHub.remove();
+  ['navBgmiList', 'navBgmiSyms'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.remove();
+  });
+  function hideInInstalledApp() {
+    var isApp = window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches ||
+                window.navigator.standalone === true ||
+                (document.referrer && document.referrer.indexOf('android-app://') === 0);
+    var btn = document.getElementById('instBtn');
+    if (isApp && btn) {
+      btn.style.setProperty('display', 'none', 'important');
+      btn.remove();
+    }
+  }
+  hideInInstalledApp();
+  setTimeout(hideInInstalledApp, 300);
+  setTimeout(hideInInstalledApp, 1100);
+  setInterval(hideInInstalledApp, 700);
+})();
+</script>
 
 </body>
 </html>
