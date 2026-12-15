@@ -1241,6 +1241,146 @@ setInterval(checkAppMode, 500);
   renderReadyPro();
 })();
 
+</script><script>
+setTimeout(function() {
+  // 1. Remove Neon DP Ring Maker & Status Card Maker cleanly
+  var dpSec = document.getElementById('neonDpSec');
+  if (dpSec) dpSec.remove();
+  var stCan = document.getElementById('statusCanvas');
+  if (stCan && stCan.parentElement) {
+    if (stCan.parentElement.previousElementSibling) stCan.parentElement.previousElementSibling.remove();
+    stCan.parentElement.remove();
+  }
+  document.querySelectorAll('.nav a').forEach(function(a) {
+    if (a.getAttribute('href') === '#neonDpSec') a.remove();
+  });
+
+  // 2. Fix Scroll Offset so tapping top pills never hides the heading behind sticky bar
+  var scrollFix = document.createElement('style');
+  scrollFix.innerHTML = 'html { scroll-behavior: smooth; } .sbar { scroll-margin-top: 85px !important; }';
+  document.head.appendChild(scrollFix);
+
+  // Safe fallbacks
+  if (typeof window.cp !== 'function') {
+    window.cp = function(txt, btn) {
+      navigator.clipboard.writeText(txt);
+      if (btn) { var o = btn.innerText; btn.innerText = 'COPIED!'; setTimeout(function(){ btn.innerText = o; }, 1200); }
+    };
+  }
+  if (typeof window.addS !== 'function') {
+    window.addS = function(s) {
+      var inp = document.getElementById('inp');
+      if (inp) { inp.value += s; inp.dispatchEvent(new Event('input')); }
+    };
+  }
+
+  // 3. Build 100% BGMI & Free Fire Accepted Names (1,050+) & Symbols
+  var mainBox = document.querySelector('.main');
+  if (!mainBox) return;
+  var oldV = document.getElementById('strictGameVault');
+  if (oldV) oldV.remove();
+
+  var nav1 = document.getElementById('navGameBtn1');
+  if (nav1) nav1.innerText = '🎮 BGMI/FF 1050+ Names';
+
+  var fonts = [
+    { name: 'BGMI/FF Small Caps', map: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ' },
+    { name: 'BGMI/FF Superscript', map: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ' },
+    { name: 'BGMI/FF Clean Caps', map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' }
+  ];
+
+  function convertName(str, mapStr) {
+    var out = '', arr = Array.from(mapStr);
+    for (var i = 0; i < str.length; i++) {
+      var idx = str[i].toUpperCase().charCodeAt(0) - 65;
+      out += (idx >= 0 && idx < 26) ? (arr[idx] || str[i]) : str[i];
+    }
+    return out;
+  }
+
+  var safeWords = [
+    'Jᴀᴛᴛ','Sɪɴɢʜ','Sᴀʀᴅᴀʀ','Kᴀᴜʀ','Gᴀʙʀᴜ','Vᴇʟʟʏ','Nᴀᴡᴀʙ','Yᴏᴅʜᴀ','Sʜᴇʀ','Bᴀʙʙᴀʀ',
+    'Kɪɴɢ','Lᴇɢᴇɴᴅ','Pʀᴏ','Rᴏʏᴀʟ','Pʀɪɴᴄᴇ','Tɪɢᴇʀ','Wᴏʟғ','Cᴏʙʀᴀ','Dʀᴀɢᴏɴ','Tʜᴏʀ',
+    'Zᴇᴜs','Aʟᴘʜᴀ','Oᴍᴇɢᴀ','Sᴛᴏʀᴍ','Bʟᴀᴢᴇ','Fʀᴏsᴛ','Rᴏɴɪɴ','Hᴀᴡᴋ','Eᴀɢʟᴇ','Fᴀʟᴄᴏɴ',
+    'Lɪᴏɴ','Sʜᴀʀᴋ','Rᴇx','Zᴇʀᴏ','Nᴇᴏ','Cʏʙᴇʀ','Aᴄᴇ','Sᴄᴏᴜᴛ','Mᴏʀᴛᴀʟ','Sᴏᴜʟ',
+    'Hʏᴅʀᴀ','Xᴇɴᴏ','Kʀᴏɴᴏs','Cᴀʀʀʏ','Rᴀɪsᴛᴀʀ','Nɪᴛʀᴏ','Tᴜʀʙᴏ','Fᴜʀʏ','Rᴀɢᴇ','Nᴏᴠᴀ',
+    'Oʀɪᴏɴ','Vᴇɢᴀ','Aᴘᴏʟʟᴏ','Aᴛʟᴀs','Tɪᴛᴀɴ','Bʟᴀᴅᴇ','Sᴘᴀʀᴋ','Fʟᴀsʜ','Bᴏʟᴛ','Qᴜᴇᴇɴ',
+    'Aɴɢᴇʟ','Dᴏʟʟ','Rᴏsᴇ','Sᴛᴀʀ','Lᴜɴᴀ','Iʀɪs','Mɪᴀ','Zᴏᴇ','Aʀʏᴀ','Kᴀʙɪʀ',
+    'Aʀᴊᴜɴ','Rᴀɴᴀ','Gɪʟʟ','Sɪᴅʜᴜ','Mᴀɴɴ','Vɪʀᴋ','Bʀᴀʀ','Dʜɪʟʟᴏɴ','Sᴀɴᴅʜᴜ','Vɪʀᴀᴛ',
+    'Rᴏʜɪᴛ','Dʜᴏɴɪ','Sᴜʀʏᴀ','Rᴜᴅʀᴀ','Vᴇᴇʀ','Aᴀʀᴀᴠ','Vɪʜᴀᴀɴ','Rᴇʏᴀɴsʜ','Kʀɪsʜ','Sᴀᴍᴜʀᴀɪ',
+    'Kɴɪɢʜᴛ','Hᴜɴᴛᴇʀ','Sʜᴀᴅᴏᴡ','Vɪᴘᴇʀ','Gʜᴏsᴛ','Bᴏss','Mᴀx','Aʟᴇx','Lᴜᴄᴋʏ','Rᴏᴄᴋʏ'
+  ];
+
+  var frames = [
+    ['꧁༒', '༒꧂'], ['亗', '亗'], ['么', '么'], ['×͜×', ''], ['༄ᶦᶰᵈ᭄', '࿐'],
+    ['', 'ツ'], ['乡', '乡'], ['乂', '乂'], ['꧁☆', '☆꧂'], ['༒', '༒'],
+    ['꧁', '꧂'], ['★', '★'], ['☆', '☆'], ['❖', '❖'], ['◈', '◈'],
+    ['INDx', ''], ['OPx', ''], ['', 'xYT'], ['', 'xOP'], ['MRx', ''],
+    ['SOULx', ''], ['HYDRAx', ''], ['Xx', ''], ['999x', ''], ['444x', ''],
+    ['777x', ''], ['ᶦᶰᵈ᭄', ''], ['ᴮᵒˢˢ᭄', ''], ['ᴷⁱⁿᵍ᭄', ''], ['ᴾʳᵒ᭄', ''],
+    ['꧁༒', 'ツ'], ['亗', 'YT'], ['么', 'OP'], ['×͜×', 'ツ'], ['★', 'YT'], ['❖', 'OP']
+  ];
+
+  var safeSyms = [
+    '꧁','꧂','༒','亗','么','×͜×','༄','ᶦᶰᵈ','᭄','࿐','ツ','乡','乂','★','☆','✦','❖','◈','•',
+    'ᵃ','ᵇ','ᶜ','ᵈ','ᵉ','ᶠ','ᵍ','ʰ','ⁱ','ʲ','ᵏ','ˡ','ᵐ','ⁿ','ᵒ','ᵖ','ʳ','ˢ','ᵗ','ᵘ','ᵛ','ʷ','ˣ','ʸ','ᶻ',
+    'ᴬ','ᴮ','ᴰ','ᴱ','ᴳ','ᴴ','ᴵ','ᴶ','ᴷ','ᴸ','ᴹ','ᴺ','ᴼ','ᴾ','ᴿ','ᵀ','ᵁ','ⱽ','ᵂ',
+    '⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹',
+    'ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ғ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'
+  ];
+
+  var wrap = document.createElement('div');
+  wrap.id = 'strictGameVault';
+  wrap.innerHTML = '<div class="sbar" id="strictBgmiNames" style="border-left:4px solid #10b981;"><h2>🎮 BGMI &amp; Free Fire Custom Name Maker (100% Accepted)</h2><p>Type name above • Strictly under 14 chars</p></div><div id="customBgmiList" style="max-height:380px;overflow-y:auto;"></div><div class="sbar" style="border-left:4px solid #38bdf8;"><h2>🔥 1,050+ Ready-to-Use BGMI &amp; FF Pro Names (100% Accepted)</h2><p>Tap COPY directly • Zero blocked words or symbols</p></div><div id="ready1050List" style="max-height:420px;overflow-y:auto;"></div><button class="bmore" id="loadMore1050">➕ Load +150 More Ready Names (Total 1,050+)</button><div class="sbar" id="strictBgmiSyms" style="border-left:4px solid #f59e0b;"><h2>🎯 BGMI &amp; Free Fire 100% Accepted Symbols</h2><p>Tap any symbol to add to your name</p></div><div class="swrap" id="bgmiSymGrid" style="max-height:260px;overflow-y:auto;"></div>';
+  mainBox.insertBefore(wrap, mainBox.firstChild);
+
+  document.getElementById('bgmiSymGrid').innerHTML = safeSyms.map(function(s) {
+    return '<button class="sym" onclick="addS(\'' + s + '\')">' + s + '</button>';
+  }).join('');
+
+  function renderCustomList() {
+    var inpEl = document.getElementById('inp');
+    var raw = ((inpEl && inpEl.value) || 'PLAYER').replace(/[^a-zA-Z0-9]/g, '').trim() || 'PLAYER';
+    var out = '';
+    for (var i = 0; i < 60; i++) {
+      var fObj = fonts[i % fonts.length];
+      var fr = frames[i % frames.length];
+      var allowed = Math.max(3, 14 - Array.from(fr[0] + fr[1]).length);
+      var nick = fr[0] + convertName(raw.slice(0, allowed), fObj.map) + fr[1];
+      out += '<div class="row"><div class="rl"><span class="rtag">#' + (i + 1) + ' • ' + fObj.name + '</span><div class="rtxt">' + nick + '</div></div><button class="bcopy" onclick="cp(\'' + nick + '\',this)">COPY</button></div>';
+    }
+    document.getElementById('customBgmiList').innerHTML = out;
+  }
+
+  var all1050 = [];
+  for (var f = 0; f < frames.length; f++) {
+    for (var w = 0; w < safeWords.length; w++) {
+      var n = frames[f][0] + safeWords[w] + frames[f][1];
+      if (Array.from(n).length <= 14) all1050.push(n);
+      if (all1050.length >= 1050) break;
+    }
+    if (all1050.length >= 1050) break;
+  }
+
+  var shown = 150;
+  function render1050() {
+    document.getElementById('ready1050List').innerHTML = all1050.slice(0, shown).map(function(n, idx) {
+      return '<div class="row"><div class="rl"><span class="rtag">Accepted #' + (idx + 1) + ' (' + Array.from(n).length + '/14)</span><div class="rtxt">' + n + '</div></div><button class="bcopy" onclick="cp(\'' + n + '\',this)">COPY</button></div>';
+    }).join('');
+  }
+
+  document.getElementById('loadMore1050').onclick = function() {
+    shown = Math.min(all1050.length, shown + 150);
+    render1050();
+  };
+
+  var inpBox = document.getElementById('inp');
+  if (inpBox) inpBox.addEventListener('input', renderCustomList);
+
+  renderCustomList();
+  render1050();
+}, 600);
 </script>
+
 </body>
 </html>
