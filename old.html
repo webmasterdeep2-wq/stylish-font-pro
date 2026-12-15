@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FONTGENERATE.IN — Stylish Fonts &amp; Shayari Bios</title>
+<link rel="canonical" href="https://fontgenerate.in/" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="gsRSIY6k-ggd6L-R9gXM4i3GFyo91khNTM828x-teqM" />
+
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+  body { background: #07080f; color: #f8fafc; line-height: 1.5; }
+  header { text-align: center; padding: 26px 14px 18px; background: radial-gradient(circle at 50% 0%, #2b1654, #07080f 75%); border-bottom: 1px solid #262945; }
+  .badge { display: inline-block; background: rgba(251,191,36,0.15); border: 1px solid #fbbf24; color: #fde68a; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; margin-bottom: 8px; }
+  h1 { font-family: 'Cinzel Decorative', Georgia, serif; font-size: clamp(23px, 6.5vw, 38px); font-weight: 900; letter-spacing: 2px; background: linear-gradient(135deg, #fff, #fde047, #f472b6, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .sub { color: #cbd5e1; font-size: 12.5px; margin-top: 5px; }
+  .nav { display: flex; overflow-x: auto; gap: 8px; padding: 10px 12px; background: #0b0d18; border-bottom: 1px solid #1e2238; white-space: nowrap; }
+  .nav a { text-decoration: none; color: #e2e8f0; background: #15192e; padding: 7px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 700; }
+  .nav a.hot { background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; }
+  .sticky { position: sticky; top: 0; z-index: 99; background: #07080f; padding: 10px 12px; border-bottom: 1px solid #1e2238; }
+  .irow { display: flex; gap: 8px; max-width: 900px; margin: 0 auto; }
+  input, select { width: 100%; background: #111426; border: 2px solid #ec4899; color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 17px; outline: none; }
+  .clr { background: #1e2238; color: #fff; border: none; padding: 0 16px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+  .main { max-width: 900px; margin: 0 auto; }
+  .sbar { padding: 15px 14px 10px; background: #0d1021; border-top: 1px solid #1e2238; border-bottom: 1px solid #1e2238; margin-top: 12px; }
+  .sbar h2 { font-size: 17px; font-weight: 800; color: #fde047; }
+  .sbar p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: #090b17; border-bottom: 1px solid #1e2238; }
+  .tab { background: #15192e; color: #cbd5e1; border: 1px solid #282f52; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .tab.on { background: linear-gradient(135deg, #f59e0b, #ec4899); color: #fff; border-color: transparent; }
+  .swrap { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px; }
+  .sym { background: #15192e; border: 1px solid #2b3359; color: #fff; padding: 8px 13px; border-radius: 8px; font-size: 17px; cursor: pointer; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid #15192e; gap: 10px; background: #080a14; }
+  .row:nth-child(even) { background: #0c0f1d; }
+  .rl { flex: 1; overflow: hidden; }
+  .rtag { font-size: 11px; color: #64748b; display: block; margin-bottom: 2px; }
+  .rtxt { font-size: 17px; font-weight: 600; color: #fff; overflow-x: auto; white-space: nowrap; }
+  .brow { padding: 15px 14px; border-bottom: 1px solid #15192e; background: #080a14; }
+  .brow:nth-child(even) { background: #0c0f1d; }
+  .bmeta { font-size: 11px; color: #f472b6; font-weight: 700; margin-bottom: 5px; display: block; }
+  .bbody { font-size: 15.5px; color: #f8fafc; white-space: pre-line; line-height: 1.7; margin-bottom: 10px; }
+  .bcopy { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 800; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+  .bcopy.w100 { width: 100%; padding: 11px; font-size: 13.5px; }
+  .bcopy.ok { background: #10b981; }
+  .bmore { width: 100%; padding: 14px; background: #13172b; color: #fde047; border: none; border-bottom: 1px solid #1e2238; font-weight: 800; font-size: 14px; cursor: pointer; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; }
+  footer { background: #0b0d18; border-top: 1px solid #1e2238; padding: 28px 16px 40px; text-align: center; margin-top: 24px; }
+  .opill { display: inline-block; background: rgba(251,191,36,0.15); border: 1px solid #fbbf24; color: #fde047; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; margin-bottom: 8px; }
+  footer h3 { font-family: 'Cinzel Decorative', serif; font-size: 20px; color: #fff; margin-bottom: 6px; }
+  footer p { font-size: 13px; color: #94a3b8; }
+  #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: #fff; padding: 10px 24px; border-radius: 25px; font-weight: 800; font-size: 14px; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 999; }
+  #toast.show { opacity: 1; bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">👑 ROYAL FONT &amp; SHAYARI STUDIO</div>
+  <h1>FONTGENERATE.IN</h1>
+  <p class="sub">500+ ShareChat, IMO &amp; Ola Party Nicks • 500+ Stylish Names • 500+ Punjabi, Hindi &amp; English Shayari</p>
+</header>
+<div class="nav">
+  <a href="#s1" class="hot">🎙️ ShareChat / IMO / Ola Party</a>
+  <a href="#s2">🔥 500+ Stylish Names</a>
+  <a href="#s3">✍️ 500+ Shayari &amp; Bios</a>
+  <a href="#s4">🌍 All Symbols</a>
+  <a href="#s5">👻 Invisible Text</a>
+  <a href="#s6">🛠️ DIY Maker</a>
+  <a href="#s7">🆔 UID &amp; Repeater</a>
+</div>
+<div class="sticky">
+  <div class="irow">
+    <input type="text" id="inp" value="Create Text" oninput="runAll()">
+    <button class="clr" onclick="clrAll()">✕</button>
+  </div>
+</div>
+<div class="main">
+  <div class="sbar" id="s1">
+    <h2>🎙️ ShareChat, IMO, Ola Party &amp; Hago Fancy Name (500+)</h2>
+    <p>Viral pen swirls (✍͜͡●) &amp; VIP nicks — tap COPY</p>
+  </div>
+  <div id="swList"></div>
+  <button class="bmore" onclick="mkSoc(100,1)">✨ Load +100 More ShareChat / IMO / Ola Nicks</button>
+
+  <div class="sbar" id="s2">
+    <h2>🔥 500+ Stylish, Gun &amp; Pro Gaming Names</h2>
+    <p>Select category &amp; tap COPY</p>
+  </div>
+  <div class="tabs" id="nTabs">
+    <button class="tab on" onclick="setNC('all',this)">🌟 All</button>
+    <button class="tab" onclick="setNC('guns',this)">🔫 Guns</button>
+    <button class="tab" onclick="setNC('boys',this)">👦 Boys</button>
+    <button class="tab" onclick="setNC('girls',this)">👧 Girls</button>
+    <button class="tab" onclick="setNC('gaming',this)">🎮 Gaming</button>
+    <button class="tab" onclick="setNC('punjabi',this)">☬ Punjabi</button>
+  </div>
+  <div id="nList"></div>
+  <button class="bmore" onclick="mkNm(100,1)">🔄 Load +100 More Stylish Names</button>
+
+  <div class="sbar" id="s3">
+    <h2>✍️ 500+ Punjabi, Hindi &amp; English Shayari &amp; Bios</h2>
+    <p>Choose Language, Gender &amp; Mood</p>
+  </div>
+  <div class="tabs" id="bLT">
+    <button class="tab on" onclick="setBL('all',this)">🌐 All</button>
+    <button class="tab" onclick="setBL('punjabi',this)">☬ Punjabi</button>
+    <button class="tab" onclick="setBL('hindi',this)">🇮🇳 Hindi</button>
+    <button class="tab" onclick="setBL('english',this)">👑 English</button>
+  </div>
+  <div class="tabs" id="bGT">
+    <button class="tab on" onclick="setBG('boys',this)">👦 Boys</button>
+    <button class="tab" onclick="setBG('girls',this)">👧 Girls</button>
+  </div>
+  <div class="tabs" id="bMT">
+    <button class="tab on" onclick="setBM('shayari',this)">✍️ Shayari</button>
+    <button class="tab" onclick="setBM('attitude',this)">😎 Attitude</button>
+    <button class="tab" onclick="setBM('romantic',this)">❤️ Romantic</button>
+    <button class="tab" onclick="setBM('sad',this)">💔 Sad</button>
+    <button class="tab" onclick="setBM('insta',this)">📸 Insta</button>
+    <button class="tab" onclick="setBM('fb',this)">📘 FB</button>
+    <button class="tab" onclick="setBM('gaming',this)">🎮 Gaming</button>
+  </div>
+  <div id="bList"></div>
+  <button class="bmore" onclick="mkBio(100)">✨ Load +100 More Shayari &amp; VIP Bios</button>
+
+  <div class="sbar" id="s4">
+    <h2>🌍 World's All Symbols Vault</h2>
+    <p>Tap any symbol to add to your text</p>
+  </div>
+  <div class="tabs" id="sTabs">
+    <button class="tab on" onclick="shSym('swirls',this)">✍͜͡● Swirls</button>
+    <button class="tab" onclick="shSym('guns',this)">🔫 Guns</button>
+    <button class="tab" onclick="shSym('hearts',this)">❤️ Hearts</button>
+    <button class="tab" onclick="shSym('crowns',this)">👑 Crowns</button>
+    <button class="tab" onclick="shSym('tiny',this)">🔤 Tiny</button>
+    <button class="tab" onclick="shSym('flowers',this)">🌸 Flowers</button>
+  </div>
+  <div class="swrap" id="symBox"></div>
+
+  <div class="sbar" id="s5">
+    <h2>👻 Invisible Blank Text Generator</h2>
+  </div>
+  <div class="row">
+    <div class="rl"><span class="rtag">BGMI / FF Blank Space</span><div class="rtxt">[⠀⠀⠀⠀⠀⠀]</div></div>
+    <button class="bcopy" onclick="cpTxt('⠀⠀⠀⠀⠀⠀',this)">COPY</button>
+  </div>
+  <div class="row">
+    <div class="rl"><span class="rtag">WhatsApp Blank Message</span><div class="rtxt">[ 12 Blank Lines ]</div></div>
+    <button class="bcopy" onclick="cpBlk(this)">COPY MSG</button>
+  </div>
+
+  <div class="sbar" id="s6">
+    <h2>🛠️ Custom DIY Symbol Mixer</h2>
+  </div>
+  <div class="g2">
+    <select id="lS" onchange="mkDIY()">
+      <option value="✍͜͡●">Left: ✍͜͡●</option>
+      <option value="👑⃟‌⃟">Left: 👑⃟‌⃟</option>
+      <option value="︻デ═一">Left: ︻デ═一</option>
+      <option value="꧁༒☬">Left: ꧁༒☬</option>
+      <option value="☬">Left: ☬</option>
+    </select>
+    <select id="rS" onchange="mkDIY()">
+      <option value="✍͜͡●">Right: ✍͜͡●</option>
+      <option value="👑⃟‌⃟">Right: 👑⃟‌⃟</option>
+      <option value="──╤╦︻">Right: ──╤╦︻</option>
+      <option value="☬༒꧂">Right: ☬༒꧂</option>
+      <option value="࿐ⓥ">Right: ࿐ⓥ</option>
+    </select>
+  </div>
+  <div class="row">
+    <div class="rl"><span class="rtag">Custom DIY Name</span><div class="rtxt" id="diyOut">✍͜͡● 𝐂𝐫𝐞𝐚𝐭𝐞 𝐓𝐞𝐱𝐭 ✍͜͡●</div></div>
+    <button class="bcopy" onclick="cpEl('diyOut',this)">COPY</button>
+  </div>
+
+  <div class="sbar" id="s7">
+    <h2>🆔 UID Decorator, Repeater &amp; Love %</h2>
+  </div>
+  <div style="padding:12px;"><input type="text" id="uInp" value="5123456789" oninput="mkUID()"></div>
+  <div id="uBox"></div>
+  <div class="g2">
+    <input type="text" id="rW" value="👑 Love You ❤️ ">
+    <input type="number" id="rN" value="25">
+  </div>
+  <button class="bmore" onclick="mkRep()">🔁 Generate &amp; Copy Repeated Text</button>
+  <div class="g2">
+    <input type="text" id="n1" value="Deep">
+    <input type="text" id="n2" value="Laado">
+  </div>
+  <button class="bmore" onclick="mkLov()">❤️ Check Love % Match</button>
+  <div id="lovOut" style="text-align:center;padding:12px;font-weight:800;color:#f472b6;"></div>
+</div>
+
+<footer>
+  <div class="opill">👑 OFFICIAL VIP PLATFORM</div>
+  <h3>FONTGENERATE.IN</h3>
+  <p>Designed &amp; Managed by <strong>Deep</strong> • © 2026 FontGenerate.in</p>
+</footer>
+<div id="toast">✅ Copied!</div>
+
+<script>
+var nl = String.fromCharCode(10);
+var flg = {a:'🇦',b:'🇧',c:'🇨',d:'🇩',e:'🇪',f:'🇫',g:'🇬',h:'🇭',i:'🇮',j:'🇯',k:'🇰',l:'🇱',m:'🇲',n:'🇳',o:'🇴',p:'🇵',q:'🇶',r:'🇷',s:'🇸',t:'🇹',u:'🇺',v:'🇻',w:'🇼',x:'🇽',y:'🇾',z:'🇿'};
+var bM = {a:'𝐚',b:'𝐛',c:'𝐜',d:'𝐝',e:'𝐞',f:'𝐟',g:'𝐠',h:'𝐡',i:'𝐢',j:'𝐣',k:'𝐤',l:'𝐥',m:'𝐦',n:'𝐧',o:'𝐨',p:'𝐩',q:'𝐪',r:'𝐫',s:'𝐬',t:'𝐭',u:'𝐮',v:'𝐯',w:'𝐰',x:'𝐱',y:'𝐲',z:'𝐳',A:'𝐀',B:'𝐁',C:'𝐂',D:'𝐃',E:'𝐄',F:'𝐅',G:'𝐆',H:'𝐇',I:'𝐈',J:'𝐉',K:'𝐊',L:'𝐋',M:'𝐌',N:'𝐍',O:'𝐎',P:'𝐏',Q:'𝐐',R:'𝐑',S:'𝐒',T:'𝐓',U:'𝐔',V:'𝐕',W:'𝐖',X:'𝐗',Y:'𝐘',Z:'𝐙'};
+var fL = [
+  {n:'Bold', m:bM},
+  {n:'Italic', m:{a:'𝙖',b:'𝙗',c:'𝙘',d:'𝙙',e:'𝙚',f:'𝙛',g:'𝙜',h:'𝙝',i:'𝙞',j:'𝙟',k:'𝙠',l:'𝙡',m:'𝙢',n:'𝙣',o:'𝙤',p:'𝙥',q:'𝙦',r:'𝙧',s:'𝙨',t:'𝙩',u:'𝙪',v:'𝙫',w:'𝙬',x:'𝙭',y:'𝙮',z:'𝙯',A:'𝘼',B:'𝘽',C:'𝘾',D:'𝘿',E:'𝙀',F:'𝙁',G:'𝙂',H:'𝙃',I:'𝙄',J:'𝙅',K:'𝙆',L:'𝙇',M:'𝙈',N:'𝙉',O:'𝙊',P:'𝙋',Q:'𝙌',R:'𝙍',S:'𝙎',T:'𝙏',U:'𝙐',V:'𝙑',W:'𝙒',X:'𝙓',Y:'𝙔',Z:'𝙕'}},
+  {n:'Cursive', m:{a:'𝓪',b:'𝓫',c:'𝓬',d:'𝓭',e:'𝓮',f:'𝓯',g:'𝓰',h:'𝓱',i:'𝓲',j:'𝓳',k:'𝓴',l:'𝓵',m:'𝓶',n:'𝓷',o:'𝓸',p:'𝓹',q:'𝓺',r:'𝓻',s:'𝓼',t:'𝓽',u:'𝓾',v:'𝓿',w:'𝔀',x:'𝔁',y:'𝔂',z:'𝔃',A:'𝓐',B:'𝓑',C:'𝓒',D:'𝓓',E:'𝓔',F:'𝓕',G:'𝓖',H:'𝓗',I:'𝓘',J:'𝓙',K:'𝓚',L:'𝓛',M:'𝓜',N:'𝓝',O:'𝓞',P:'𝓟',Q:'𝓠',R:'𝓡',S:'𝓢',T:'𝓣',U:'𝓤',V:'𝓥',W:'𝓦',X:'𝓧',Y:'𝓨',Z:'𝓩'}},
+  {n:'Gothic', m:{a:'𝖆',b:'𝖇',c:'𝖈',d:'𝖉',e:'𝖊',f:'𝖋',g:'𝖌',h:'𝖍',i:'𝖎',j:'𝖏',k:'𝖐',l:'𝖑',m:'𝖒',n:'𝖓',o:'𝖔',p:'𝖕',q:'𝖖',r:'𝖗',s:'𝖘',t:'𝖙',u:'𝖚',v:'𝖛',w:'𝖜',x:'𝖝',y:'𝖞',z:'𝖟',A:'𝕬',B:'𝕭',C:'𝕮',D:'𝕯',E:'𝕰',F:'𝕱',G:'𝕲',H:'𝕳',I:'𝕴',J:'𝕵',K:'𝕶',L:'𝕷',M:'𝕸',N:'𝕹',O:'𝕺',P:'𝕻',Q:'𝕼',R:'𝕽',S:'𝕾',T:'𝕿',U:'𝖀',V:'𝖁',W:'𝖂',X:'𝖃',Y:'𝖄',Z:'𝖅'}},
+  {n:'Double', m:{a:'𝕒',b:'𝕓',c:'𝕔',d:'𝕕',e:'𝕖',f:'𝕗',g:'𝕘',h:'𝕙',i:'𝕚',j:'𝕛',k:'𝕜',l:'𝕝',m:'𝕞',n:'𝕟',o:'𝕠',p:'𝕡',q:'𝕢',r:'𝕣',s:'𝕤',t:'𝕥',u:'𝕦',v:'𝕧',w:'𝕨',x:'𝕩',y:'𝕪',z:'𝕫',A:'𝔸',B:'𝔹',C:'ℂ',D:'𝔻',E:'𝔼',F:'𝔽',G:'𝔾',H:'ℍ',I:'𝕀',J:'𝕁',K:'𝕂',L:'𝕃',M:'𝕄',N:'ℕ',O:'𝕆',P:'ℙ',Q:'ℚ',R:'ℝ',S:'𝕊',T:'𝕋',U:'𝕌',V:'𝕍',W:'𝕎',X:'𝕏',Y:'𝕐',Z:'ℤ'}},
+  {n:'Small', m:{a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ғ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'s',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'x',y:'ʏ',z:'ᴢ'}},
+  {n:'Circle', m:{a:'ⓐ',b:'ⓑ',c:'ⓒ',d:'ⓓ',e:'ⓔ',f:'ⓕ',g:'ⓖ',h:'ⓗ',i:'ⓘ',j:'ⓙ',k:'ⓚ',l:'ⓛ',m:'ⓜ',n:'ⓝ',o:'ⓞ',p:'ⓟ',q:'ⓠ',r:'ⓡ',s:'ⓢ',t:'ⓣ',u:'ⓤ',v:'ⓥ',w:'ⓦ',x:'ⓧ',y:'ⓨ',z:'ⓩ',A:'Ⓐ',B:'Ⓑ',C:'Ⓒ',D:'Ⓓ',E:'Ⓔ',F:'Ⓕ',G:'Ⓖ',H:'Ⓗ',I:'Ⓘ',J:'Ⓙ',K:'Ⓚ',L:'Ⓛ',M:'Ⓜ',N:'Ⓝ',O:'Ⓞ',P:'Ⓟ',Q:'Ⓠ',R:'Ⓡ',S:'Ⓢ',T:'Ⓣ',U:'Ⓤ',V:'Ⓥ',W:'Ⓦ',X:'Ⓧ',Y:'Ⓨ',Z:'Ⓩ'}},
+  {n:'Box', m:{a:'🅰',b:'🅱',c:'🅲',d:'🅳',e:'🅴',f:'🅵',g:'🅶',h:'🅷',i:'🅸',j:'🅹',k:'🅺',l:'🅻',m:'🅼',n:'🅽',o:'🅾',p:'🅿',q:'🆀',r:'🆁',s:'🆂',t:'🆃',u:'🆄',v:'🆅',w:'🆆',x:'🆇',y:'🆈',z:'🆉',A:'🅰',B:'🅱',C:'🅲',D:'🅳',E:'🅴',F:'🅵',G:'🅶',H:'🅷',I:'🅸',J:'🅹',K:'🅺',L:'🅻',M:'🅼',N:'🅽',O:'🅾',P:'🅿',Q:'🆀',R:'🆁',S:'🆂',T:'🆃',U:'🆄',V:'🆅',W:'🆆',X:'🆇',Y:'🆈',Z:'🆉'}}
+];
+var sFr = [
+  ['✍͜͡● ',' ▬▬▬ ',' ✍͜͡●'],['👑⃟‌⃟ ',' ♡ ',' 👑⃟‌⃟'],['꧁༺ ',' ༻꧂'],
+  ['༺ཌ༈• ',' •༈ད༻'],['×͜× ',' ╰‿╯'],['░▒▓█ ',' █▓▒░'],
+  ['˜”*°•. ',' .•°*”˜'],['🔥⃟‌⃟ ',' 🔥⃟‌⃟'],['『VIP』么 ',' ⓥ'],
+  ['★彡[ ',' ]彡★'],['ıllıllı ',' ıllıllı'],['么・','・乡']
+];
+var tp = {
+  guns:[['︻デ═一 ',''],['▄︻̷̿┻̿═━一 ',''],['︻╦╤─ ',' ──╤╦︻'],['⚔️ ',' ⚔️']],
+  boys:[['꧁༒☬ ',' ☬༒꧂'],['♛ ',' ♛'],['⚡ ',' ⚡'],['×͜× ',' ᵒᵖ']],
+  girls:[['👑 ',' 👑'],['✿ ',' ✿'],['♡ ',' ♡'],['꧁✿ ',' ✿꧂']],
+  gaming:[['༄ᶦᶰᵈ᭄✿','࿐ⓥ'],['亗『','』亗'],['★ ',' ᴳᵒᵈ'],['👑 ',' ᴹᵛᴾ']],
+  punjabi:[['☬ ꜱᴀʀᴅᴀʀ ',' ☬'],['♛ ᴊᴀᴛᴛ ',' ♛'],['ੴ ',' ੴ'],['🦁 ',' 🦁']]
+};
+var sy = {
+  swirls:['✍͜͡●','●͜͡✍','👑⃟‌⃟','🔥⃟‌⃟','꧁','꧂','༒','☬','༄ᶦᶰᵈ᭄','࿐','亗','『','』','༺','༻','么','乡','×͜×','╰‿╯','▬▬▬'],
+  guns:['︻デ═一','▄︻̷̿┻̿═━一','︻╦╤─','──╤╦︻','⌖','⚔️','☠︎','💣','💥','🔫'],
+  hearts:['♡','♥','💖','💘','💝','🖤','🤍','💔','💞','❤️‍🔥'],
+  crowns:['♛','♕','👑','★','☆','✦','✧','✨','⚡','🔥','💎'],
+  tiny:['ᵃ','ᵇ','ᶜ','ᵈ','ᵉ','ᶠ','ᵍ','ʰ','ⁱ','ʲ','ᵏ','ˡ','ᵐ','ⁿ','ᵒ','ᵖ','ʳ','ˢ','ᵗ','ᵘ','ᵛ','ʷ','ˣ','ʸ','ᶻ'],
+  flowers:['✿','❀','🌸','🌷','🌹','🌺','🎀','🌙','💫','✨']
+};
+var bDB = {
+  punjabi:{
+    boys:{
+      shayari:[["✍️ ਕਦੇ ਹਾਰ ਨਹੀਂ ਮੰਨੀ, ਕਦੇ ਝੁਕਣਾ ਨਹੀਂ ਸਿੱਖਿਆ,","🔥 ਵਕਤ ਬਦਲਿਆ ਪਰ ਅਸੀਂ ਆਪਣਾ ਅੰਦਾਜ਼ ਨਹੀਂ ਬਦਲਿਆ!"],["✍️ ਚੁੱਪ ਰਹਿਣਾ ਸਾਡੀ ਕਮਜ਼ੋਰੀ ਨਾ ਸਮਝੀਂ,","☠︎ ਤੂਫ਼ਾਨ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਅਕਸਰ ਖ਼ਾਮੋਸ਼ੀ ਹੁੰਦੀ ਆ!"],["✍️ ਯਾਰੀ ਲਾਈ ਆ ਤਾਂ ਨਿਭਾਵਾਂਗੇ ਵੀ ਹਿੱਕ ਠੋਕ ਕੇ,","💯 ਦੋਗਲੇ ਬੰਦਿਆਂ ਤੋਂ ਅਸੀਂ ਸਦਾ ਦੂਰ ਰਹਿੰਦੇ ਹਾਂ!"],["✍️ ਦੁਸ਼ਮਣ ਵੀ ਸਾਡੀ ਅਣਖ ਨੂੰ ਸਲਾਮ ਕਰਦੇ ਨੇ,","👑 ਅਸੀਂ ਉਹ ਹਾਂ ਜੋ ਆਪਣੀ ਕਿਸਮਤ ਆਪ ਲਿਖਦੇ ਨੇ!"]],
+      attitude:[["☬ ਸਰਦਾਰੀ ਤੇ ਅਣਖ ਖ਼ੂਨ ਵਿੱਚ ਨੇ 🔥","🚜 ਜੱਟ ਦੀ ਯਾਰੀ ਤੇ ਸ਼ੇਰ ਦੀ ਸਵਾਰੀ ਕਿਸਮਤ ਵਾਲਿਆਂ ਨੂੰ ਮਿਲਦੀ ਆ"],["⚔️ ਸਿਰ ਤੇ ਵਾਹਿਗੁਰੂ ਦਾ ਹੱਥ ਤੇ ਯਾਰਾਂ ਦਾ ਸਾਥ ☬","🔥 ਟਾਈਮ ਆਉਣ ਦੇ ਬੱਲੀਏ, ਨਾਮ ਵੀ ਚੱਲੂ ਤੇ ਸਿੱਕਾ ਵੀ"]],
+      romantic:[["❤️ ਤੇਰੀ ਮੁਸਕਾਨ ਹੀ ਮੇਰੀ ਜਾਨ ਆ ਸੱਜਣਾ 🌹","✨ ਤੂੰ ਮੇਰੀ ਦੁਨੀਆ, ਤੂੰ ਹੀ ਮੇਰਾ ਜਹਾਨ"]],
+      sad:[["💔 ਹੱਸਦੇ ਚਿਹਰੇ ਦੇ ਪਿੱਛੇ ਲੱਖਾਂ ਦਰਦ ਲੁਕੇ ਹੁੰਦੇ ਨੇ","🥀 ਭਰੋਸਾ ਨਾ ਕਰੀਂ ਕਿਸੇ ਤੇ, ਇੱਥੇ ਆਪਣੇ ਹੀ ਧੋਖਾ ਦਿੰਦੇ ਨੇ"]],
+      insta:[["☬ 𝐕𝐈𝐏 𝐏𝐔𝐍𝐉𝐀𝐁𝐈 𝐈𝐍𝐒𝐓𝐀 𝐈𝐃 ☬","🚜 ਜੱਟ ਲਾਈਫ਼ | 🎵 ਪੰਜਾਬੀ ਗੀਤਾਂ ਦਾ ਸ਼ੌਕੀਨ"]],
+      fb:[["👑 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐓𝐨 𝐌𝐲 𝐏𝐮𝐧𝐣𝐚𝐛𝐢 𝐅𝐁 𝐏𝐫𝐨𝐟𝐢𝐥𝐞 👑","🦁 ਯਾਰਾਂ ਦਾ ਯਾਰ ਤੇ ਵੈਰੀਆਂ ਲਈ ਤਲਵਾਰ"]],
+      gaming:[["🎮 𝐏𝐔𝐍𝐉𝐀𝐁𝐈 𝐏𝐑𝐎 𝐆𝐀𝐌𝐄𝐑 ☬","🔫 𝐌𝟒𝟏𝟔 + 𝐀𝐖𝐌 𝐊𝐢𝐧𝐠 | 💀 𝐇𝐞𝐚𝐝𝐬𝐡𝐨𝐭 𝟗𝟎%+"]]
+    },
+    girls:{
+      shayari:[["✍️ ਸ਼ੀਸ਼ੇ ਵਾਂਗ ਸਾਫ਼ ਆ ਦਿਲ ਸਾਡਾ,","🌸 ਪਰ ਜੋ ਤੋੜਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇ, ਉਹਨੂੰ ਮੁੜ ਕੇ ਨਹੀਂ ਵੇਖਦੇ!"],["✍️ ਨਖ਼ਰੇ ਤਾਂ ਸਾਡੇ ਖ਼ਾਨਦਾਨੀ ਨੇ ਸੱਜਣਾ,","💄 ਕਿਸੇ ਦੇ ਕਹਿਣ ਤੇ ਕਦੇ ਘੱਟ ਨਹੀਂ ਹੋਣੇ!"]],
+      attitude:[["♛ ਪੰਜਾਬੀ ਮੁਟਿਆਰ • ਸਰਦਾਰਨੀ ਫ਼ਾਰਐਵਰ ✿","👑 ਨਖ਼ਰੇ ਤਾਂ ਸਾਡੇ ਖ਼ਾਨਦਾਨੀ ਨੇ, ਘੱਟ ਨਹੀਂ ਹੋਣੇ"]],
+      romantic:[["💖 ਤੇਰੇ ਨਾਲ ਹੀ ਮੇਰੀ ਹਰ ਖ਼ੁਸ਼ੀ ਜੁੜੀ ਹੋਈ ਆ ਸੱਜਣਾ 🌹","✨ ਤੂੰ ਮੇਰਾ ਸੋਹਣਾ, ਮੈਂ ਤੇਰੀ ਜਾਨ"]],
+      sad:[["💔 ਮੁਸਕਰਾਹਟ ਪਿੱਛੇ ਲੁਕੇ ਦਰਦ ਹਰ ਕੋਈ ਨਹੀਂ ਸਮਝ ਸਕਦਾ","🥀 𝐒𝐢𝐥𝐞𝐧𝐭 𝐓𝐞𝐚𝐫𝐬 • 𝐒𝐭𝐫𝐨𝐧𝐠 𝐒𝐨𝐮𝐥"]],
+      insta:[["✿ 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐏𝐮𝐧𝐣𝐚𝐛𝐢 𝐐𝐮𝐞𝐞𝐧 𝐈𝐃 ✿","🌸 ਸੂਟ ਲਵਰ | 📸 ਸੈਲਫ਼ੀ ਕੁਈਨ"]],
+      fb:[["👑 𝐅𝐚𝐜𝐞𝐛𝐨𝐨𝐤 𝐏𝐮𝐧𝐣𝐚𝐛𝐢 𝐏𝐫𝐢𝐧𝐜𝐞𝐬𝐬 👑","❤️ 𝐋𝐨𝐯𝐞 𝐌𝐲 𝐌𝐨𝐦 & 𝐃𝐚𝐝"]],
+      gaming:[["👑 𝐏𝐮𝐧𝐣𝐚𝐛𝐢 𝐆𝐚𝐦𝐞𝐫 𝐆𝐢𝐫𝐥 𝐏𝐫𝐨 ☬","🔫 𝐊𝐢𝐥𝐥𝐞𝐫 𝐊𝐚𝐮𝐫 | 🏆 𝐀𝐜𝐞 𝐃𝐨𝐦𝐢𝐧𝐚𝐭𝐨𝐫"]]
+    }
+  },
+  hindi:{
+    boys:{
+      shayari:[["✍️ शौक तो ज़िंदगी में हथियार पकड़ने का था,","🔥 पर एक पगली ने दिल जीतकर जीने का अंदाज़ बदल दिया!"],["✍️ वक़्त आने दो मेरे दोस्त,","🦁 जवाब भी देंगे और हिसाब भी लेंगे!"],["✍️ भीड़ का हिस्सा बनना हमारी आदत नहीं,","🚀 हम अकेले ही काफ़िला बनाने का दम रखते हैं!"],["✍️ हमसे जलने वाले भी कमाल करते हैं,","😎 महफ़िलें खुद की सजाते हैं और चर्चे हमारे करते हैं!"]],
+      attitude:[["👑 हमारी शराफ़त को हमारी कमज़ोरी मत समझना 🔥","☠︎ जिस दिन तेवर दिखाएंगे, अच्छे-अच्छों के होश उड़ जाएंगे"]],
+      romantic:[["❤️ तेरी एक मुस्कान पर मेरी पूरी दुनिया कुर्बान है 🌹","💖 तुम मेरी ज़िंदगी का सबसे खूबसूरत हिस्सा हो"]],
+      sad:[["💔 मुस्कुराना तो हर किसी के बस की बात है,","🥀 पर दर्द छुपाकर हँसना सिर्फ़ हम जानते हैं!"]],
+      insta:[["👑 𝐕𝐈𝐏 𝐈𝐍𝐒𝐓𝐀𝐆𝐑𝐀𝐌 𝐏𝐑𝐎𝐅𝐈𝐋𝐄 👑","📸 𝐏𝐡𝐨𝐭𝐨𝐡𝐨𝐥𝐢𝐜 | 🎶 𝐌𝐮𝐬𝐢𝐜 𝐋𝐨𝐯𝐞𝐫"]],
+      fb:[["🔥 𝐅𝐚𝐜𝐞𝐛𝐨𝐨𝐤 𝐑𝐨𝐲𝐚𝐥 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 🔥","😎 𝐃𝐨𝐧'𝐭 𝐂𝐨𝐩𝐲 𝐌𝐲 𝐒𝐭𝐲𝐥𝐞, 𝐌𝐚𝐭𝐜𝐡 𝐌𝐲 𝐋𝐞𝐯𝐞𝐥"]],
+      gaming:[["🎮 𝐈𝐧𝐝𝐢𝐚'𝐬 𝐏𝐫𝐨 𝐆𝐚𝐦𝐞𝐫 🇮🇳","🔫 𝐌𝟒𝟏𝟔 + 𝐀𝐖𝐌 𝐒𝐩𝐞𝐜𝐢𝐚𝐥𝐢𝐬𝐭 | 💀 𝟖𝟖% 𝐇𝐞𝐚𝐝𝐬𝐡𝐨𝐭"]]
+    },
+    girls:{
+      shayari:[["✍️ नख़रे तो हमारे बचपन से ही शाही हैं,","👑 किसी के कहने से हम अपना अंदाज़ नहीं बदलते!"],["✍️ पापा की परी नहीं, शेरनी हूँ मैं,","✨ अपनी शर्तों पर जीना पसंद है मुझे!"]],
+      attitude:[["♛ पापा की परी नहीं, शेरनी हूँ मैं 👑","✨ अपनी शर्तों पर जीना पसंद है मुझे"]],
+      romantic:[["💖 तुम साथ हो तो हर मुश्किल आसान लगती है 🌹","✨ मेरी हर ख़ुशी तुमसे ही शुरू होती है"]],
+      sad:[["💔 खामोश हूँ तो कमज़ोर मत समझना,","🥀 बस अब किसी से कोई उम्मीद नहीं रही!"]],
+      insta:[["•.¸♡ 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐐𝐮𝐞𝐞𝐧 𝐏𝐫𝐨𝐟𝐢𝐥𝐞 ♡¸.•","✨ 𝐀𝐞𝐬𝐭𝐡𝐞𝐭𝐢𝐜 𝐕𝐢𝐛𝐞𝐬 | 📸 𝐒𝐞𝐥𝐟𝐢𝐞 𝐋𝐨𝐯𝐞𝐫"]],
+      fb:[["👑 𝐅𝐚𝐜𝐞𝐛𝐨𝐨𝐤 𝐏𝐫𝐢𝐧𝐜𝐞𝐬𝐬 👑","🌸 𝐒𝐰𝐞𝐞𝐭 & 𝐒𝐢𝐦𝐩𝐥𝐞 | ❤️ 𝐌𝐨𝐦 𝐃𝐚𝐝 𝐋𝐨𝐯𝐞𝐫"]],
+      gaming:[["👑 𝐆𝐚𝐦𝐞𝐫 𝐆𝐢𝐫𝐥 𝐏𝐫𝐨 👑","🔫 𝐊𝐢𝐥𝐥𝐞𝐫 𝐏𝐫𝐢𝐧𝐜𝐞𝐬𝐬 | 🏆 𝐀𝐜𝐞 𝐃𝐨𝐦𝐢𝐧𝐚𝐭𝐨𝐫"]]
+    }
+  },
+  english:{
+    boys:{
+      shayari:[["✍️ Work hard in silence,","🔥 Let your Lamborghini make the noise!"],["✍️ They laughed at my dreams,","🚀 Now they watch my empire grow!"],["✍️ Lions don't lose sleep over sheep,","👑 King of my own kingdom!"]],
+      attitude:[["👑 𝐑𝐨𝐲𝐚𝐥 𝐁𝐥𝐨𝐨𝐝 • 𝐒𝐞𝐥𝐟 𝐌𝐚𝐝𝐞 𝐄𝐦𝐩𝐢𝐫𝐞 👑","☠︎ 𝐁𝐚𝐝 𝐁𝐨𝐲 𝐖𝐢𝐭𝐡 𝐀 𝐆𝐨𝐥𝐝𝐞𝐧 𝐇𝐞𝐚𝐫𝐭 ☠︎"]],
+      romantic:[["❤️ 𝐘𝐨𝐮 𝐀𝐫𝐞 𝐌𝐲 𝐓𝐨𝐝𝐚𝐲 & 𝐀𝐥𝐥 𝐎𝐟 𝐌𝐲 𝐓𝐨𝐦𝐨𝐫𝐫𝐨𝐰𝐬 ❤️","💖 𝐅𝐨𝐫𝐞𝐯𝐞𝐫 & 𝐀𝐥𝐰𝐚𝐲𝐬 𝐘𝐨𝐮𝐫𝐬"]],
+      sad:[["💔 𝐒𝐢𝐥𝐞𝐧𝐭 𝐇𝐞𝐚𝐫𝐭, 𝐃𝐞𝐞𝐩 𝐒𝐜𝐚𝐫𝐬 💔","🥀 𝐓𝐫𝐮𝐬𝐭 𝐍𝐨 𝐎𝐧𝐞, 𝐄𝐱𝐩𝐞𝐜𝐭 𝐍𝐨𝐭𝐡𝐢𝐧𝐠"]],
+      insta:[["👑 𝐕𝐈𝐏 𝐈𝐍𝐒𝐓𝐀𝐆𝐑𝐀𝐌 𝐀𝐂𝐂𝐎𝐔𝐍𝐓 👑","📸 𝐂𝐫𝐞𝐚𝐭𝐨𝐫 | 🌍 𝐓𝐫𝐚𝐯𝐞𝐥𝐞𝐫 | 🎶 𝐌𝐮𝐬𝐢𝐜"]],
+      fb:[["🔥 𝐖𝐞𝐥𝐜𝐨𝐦𝐞 𝐓𝐨 𝐌𝐲 𝐕𝐈𝐏 𝐅𝐁 𝐏𝐫𝐨𝐟𝐢𝐥𝐞 🔥","😎 𝐌𝐚𝐭𝐜𝐡 𝐌𝐲 𝐋𝐞𝐯𝐞𝐥, 𝐍𝐨𝐭 𝐌𝐲 𝐒𝐭𝐲𝐥𝐞"]],
+      gaming:[["🎮 𝐄𝐬𝐩𝐨𝐫𝐭𝐬 𝐀𝐭𝐡𝐥𝐞𝐭𝐞 • 𝐁𝐆𝐌𝐈 / 𝐅𝐅 𝐏𝐫𝐨 🎮","🔫 𝐒𝐧𝐢𝐩𝐞𝐫 𝐆𝐨𝐝 | 🏆 𝐂𝐨𝐧𝐪𝐮𝐞𝐫𝐨𝐫"]]
+    },
+    girls:{
+      shayari:[["✍️ She turned her can'ts into cans,","✨ And her dreams into plans!"],["✍️ Confidence is my best outfit,","💎 I rock it every single day!"]],
+      attitude:[["♛ 𝐐𝐮𝐞𝐞𝐧 𝐎𝐟 𝐌𝐲 𝐎𝐰𝐧 𝐅𝐚𝐢𝐫𝐲𝐭𝐚𝐥𝐞 ♛","✨ 𝐂𝐥𝐚𝐬𝐬𝐲, 𝐒𝐚𝐬𝐬𝐲 & 𝐀 𝐁𝐢𝐭 𝐁𝐚𝐝-𝐀𝐬𝐬𝐲"]],
+      romantic:[["💖 𝐅𝐚𝐥𝐥𝐢𝐧𝐠 𝐈𝐧 𝐋𝐨𝐯𝐞 𝐖𝐢𝐭𝐡 𝐘𝐨𝐮 𝐄𝐯𝐞𝐫𝐲 𝐃𝐚𝐲 💖","✨ 𝐒𝐨𝐮𝐥𝐦𝐚𝐭𝐞 𝐕𝐢𝐛𝐞𝐬"]],
+      sad:[["💔 𝐒𝐦𝐢𝐥𝐢𝐧𝐠 𝐓𝐡𝐫𝐨𝐮𝐠𝐡 𝐓𝐡𝐞 𝐒𝐭𝐨𝐫𝐦 💔","🥀 𝐁𝐫𝐨𝐤𝐞𝐧 𝐖𝐢𝐧𝐠𝐬, 𝐒𝐭𝐫𝐨𝐧𝐠 𝐇𝐞𝐚𝐫𝐭"]],
+      insta:[["•.¸♡ 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐐𝐮𝐞𝐞𝐧 𝐈𝐃 ♡¸.•","✨ 𝐅𝐚𝐬𝐡𝐢𝐨𝐧 • 𝐁𝐞𝐚𝐮𝐭𝐲 • 𝐋𝐢𝐟𝐞𝐬𝐭𝐲𝐥𝐞"]],
+      fb:[["👑 𝐅𝐚𝐜𝐞𝐛𝐨𝐨𝐤 𝐏𝐫𝐢𝐧𝐜𝐞𝐬𝐬 👑","🌸 𝐒𝐰𝐞𝐞𝐭 & 𝐒𝐢𝐦𝐩𝐥𝐞 | ❤️ 𝐅𝐚𝐦𝐢𝐥𝐲 𝐅𝐢𝐫𝐬𝐭"]],
+      gaming:[["👑 𝐆𝐚𝐦𝐞𝐫 𝐆𝐢𝐫𝐥 𝐏𝐫𝐨 👑","🔫 𝐇𝐞𝐚𝐝𝐬𝐡𝐨𝐭 𝐐𝐮𝐞𝐞𝐧 | 🏆 𝐀𝐜𝐞 𝐌𝐚𝐬𝐭𝐞𝐫"]]
+    }
+  }
+};
+
+var nC = 'all', nK = 0, bL = 'all', bG = 'boys', bMd = 'shayari';
+function mp(s, m) {
+  var r = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s[i];
+    r += m[c] || m[c.toLowerCase()] || c;
+  }
+  return r;
+}
+function cpTxt(t, b) {
+  if (navigator.clipboard) navigator.clipboard.writeText(t);
+  else {
+    var a = document.createElement('textarea');
+    a.value = t; document.body.appendChild(a); a.select();
+    document.execCommand('copy'); document.body.removeChild(a);
+  }
+  var ts = document.getElementById('toast');
+  ts.classList.add('show');
+  setTimeout(function() { ts.classList.remove('show'); }, 1400);
+  if (b) {
+    var o = b.innerText; b.innerText = 'COPIED ✓'; b.classList.add('ok');
+    setTimeout(function() { b.innerText = o; b.classList.remove('ok'); }, 1100);
+  }
+}
+function cpRow(b) {
+  var x = b.parentElement.querySelector('.vc');
+  if (x) cpTxt(x.innerText, b);
+}
+function cpEl(id, b) { cpTxt(document.getElementById(id).innerText, b); }
+function cpBlk(b) { cpTxt(Array(12).fill('⠀').join(nl), b); }
+
+function mkSoc(cnt, ap) {
+  var raw = document.getElementById('inp').value.trim() || 'Create Text';
+  var bx = document.getElementById('swList');
+  if (!ap) bx.innerHTML = '';
+  var st = bx.children.length;
+  var h = Math.ceil(raw.length / 2);
+  var p1 = raw.slice(0, h), p2 = raw.slice(h) || raw;
+  var fl = flg[raw[0].toLowerCase()] || '🇹';
+  var ex = '✍͜͡●' + fl + '⃪' + mp(p1, fL[5].m) + '▬▬▬' + mp(p2, bM) + '✍͜͡●';
+  var ar = [];
+  for (var i = 0; i < cnt; i++) {
+    var ix = st + i;
+    if (ix === 0) {
+      ar.push('<div class="row"><div class="rl"><span class="rtag">#1 • Viral Swirl</span><div class="rtxt vc">' + ex + '</div></div><button class="bcopy" onclick="cpRow(this)">COPY</button></div>');
+    } else {
+      var f1 = fL[ix % fL.length], f2 = fL[(ix + 3) % fL.length];
+      var fr = sFr[ix % sFr.length];
+      var out = (fr.length === 3) ? (fr[0] + mp(p1, f1.m) + fr[1] + mp(p2, f2.m) + fr[2]) : (fr[0] + mp(raw, f1.m) + fr[1]);
+      ar.push('<div class="row"><div class="rl"><span class="rtag">#' + (ix + 1) + ' • VIP Nick</span><div class="rtxt vc">' + out + '</div></div><button class="bcopy" onclick="cpRow(this)">COPY</button></div>');
+    }
+  }
+  bx.insertAdjacentHTML('beforeend', ar.join(''));
+}
+
+function setNC(c, b) {
+  nC = c;
+  document.querySelectorAll('#nTabs .tab').forEach(function(x) { x.classList.remove('on'); });
+  b.classList.add('on');
+  document.getElementById('nList').innerHTML = ''; nK = 0; mkNm(500, 0);
+}
+function mkNm(cnt, rn) {
+  var raw = document.getElementById('inp').value.trim() || 'Create Text';
+  var bx = document.getElementById('nList');
+  var pl = (nC === 'all') ? tp.guns.concat(tp.boys, tp.girls, tp.gaming, tp.punjabi) : tp[nC];
+  var ar = [];
+  for (var i = 0; i < cnt; i++) {
+    var ix = nK + i;
+    var fm = fL[rn ? Math.floor(Math.random() * fL.length) : (ix % fL.length)];
+    var t = pl[rn ? Math.floor(Math.random() * pl.length) : ((ix + Math.floor(ix / fL.length)) % pl.length)];
+    var out = t[0] + mp(raw, fm.m) + t[1];
+    ar.push('<div class="row"><div class="rl"><span class="rtag">#' + (ix + 1) + ' • ' + fm.n + '</span><div class="rtxt vc">' + out + '</div></div><button class="bcopy" onclick="cpRow(this)">COPY</button></div>');
+  }
+  bx.insertAdjacentHTML('beforeend', ar.join(''));
+  nK += cnt;
+}
+
+function setBL(l, b) { bL = l; actT('#bLT', b); document.getElementById('bList').innerHTML = ''; mkBio(500); }
+function setBG(g, b) { bG = g; actT('#bGT', b); document.getElementById('bList').innerHTML = ''; mkBio(500); }
+function setBM(m, b) { bMd = m; actT('#bMT', b); document.getElementById('bList').innerHTML = ''; mkBio(500); }
+function actT(sel, b) {
+  document.querySelectorAll(sel + ' .tab').forEach(function(x) { x.classList.remove('on'); });
+  b.classList.add('on');
+}
+function mkBio(cnt) {
+  var lgs = (bL === 'all') ? ['punjabi', 'hindi', 'english'] : [bL];
+  var pl = [];
+  lgs.forEach(function(lg) {
+    var ls = bDB[lg][bG][bMd] || bDB[lg][bG].shayari;
+    ls.forEach(function(p) { pl.push({lg: lg.toUpperCase(), a: p[0], b: p[1]}); });
+  });
+  var tgs = ['👑 𝐑𝐨𝐲𝐚𝐥 𝐕𝐈𝐏 • 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐈𝐃', '🔥 𝟏𝟎𝟎% 𝐎𝐫𝐢𝐠𝐢𝐧𝐚𝐥 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫', '☬ 𝐁𝐥𝐞𝐬𝐬𝐞𝐝 & 𝐔𝐧𝐬𝐭𝐨𝐩𝐩𝐚𝐛𝐥𝐞'];
+  var bx = document.getElementById('bList');
+  var st = bx.children.length;
+  var ar = [];
+  for (var i = 0; i < cnt; i++) {
+    var ix = st + i;
+    var pA = pl[ix % pl.length];
+    var pB = pl[(ix + Math.floor(ix / pl.length)) % pl.length];
+    var l2 = (ix < pl.length) ? pA.b : pB.b;
+    var txt = pA.a + nl + l2 + nl + tgs[ix % tgs.length];
+    ar.push('<div class="brow"><span class="bmeta">#' + (ix + 1) + ' • ' + pA.lg + ' • ' + bMd.toUpperCase() + '</span><div class="bbody vc">' + txt + '</div><button class="bcopy w100" onclick="cpRow(this)">COPY SHAYARI / BIO</button></div>');
+  }
+  bx.insertAdjacentHTML('beforeend', ar.join(''));
+}
+
+function shSym(c, b) {
+  if (b) actT('#sTabs', b);
+  document.getElementById('symBox').innerHTML = sy[c].map(function(s) {
+    return '<button class="sym" onclick="addS(this.innerText)">' + s + '</button>';
+  }).join('');
+}
+function addS(s) {
+  var el = document.getElementById('inp');
+  el.value += s; runAll(); cpTxt(el.value);
+}
+function mkDIY() {
+  var raw = document.getElementById('inp').value.trim() || 'Create Text';
+  var l = document.getElementById('lS').value, r = document.getElementById('rS').value;
+  document.getElementById('diyOut').innerText = l + ' ' + mp(raw, bM) + ' ' + r;
+}
+function mkUID() {
+  var u = document.getElementById('uInp').value.trim() || '5123456789';
+  var d = {'0':'𝟎','1':'𝟏','2':'𝟐','3':'𝟑','4':'𝟒','5':'𝟓','6':'𝟔','7':'𝟕','8':'𝟖','9':'𝟗'};
+  var f = mp(u, d);
+  document.getElementById('uBox').innerHTML = '<div class="row"><div class="rl"><div class="rtxt vc">🆔 𝐔𝐈𝐃 ➔ ' + f + '</div></div><button class="bcopy" onclick="cpRow(this)">COPY</button></div>';
+}
+function mkRep() {
+  var w = document.getElementById('rW').value || '👑 ';
+  var c = Math.min(500, Math.max(1, parseInt(document.getElementById('rN').value) || 25));
+  cpTxt(w.repeat(c));
+}
+function mkLov() {
+  var a = document.getElementById('n1').value.trim(), b = document.getElementById('n2').value.trim();
+  if (!a || !b) return;
+  document.getElementById('lovOut').innerText = '👑❤️ ' + a + ' + ' + b + ' = 98% Perfect Match! ❤️👑';
+}
+function runAll() {
+  mkSoc(500, 0);
+  document.getElementById('nList').innerHTML = ''; nK = 0; mkNm(500, 0);
+  mkDIY();
+}
+function clrAll() { document.getElementById('inp').value = ''; runAll(); }
+
+shSym('swirls');
+runAll();
+mkBio(500);
+mkUID();// 1. Luxury Unified Royal Background & Glass Cards
+var st = document.createElement('style');
+st.innerHTML = 'body{background:radial-gradient(circle at 50% 0%,#1e1136 0%,#090a14 45%,#06070d 100%)!important;} header{background:transparent!important;border-bottom:1px solid rgba(251,191,36,0.2)!important;} .nav,.sticky,.sbar,.tabs{background:rgba(13,16,33,0.88)!important;backdrop-filter:blur(10px);border-color:rgba(255,255,255,0.08)!important;} .row,.brow{background:rgba(20,24,46,0.55)!important;border-bottom:1px solid rgba(255,255,255,0.06)!important;} .row:nth-child(even),.brow:nth-child(even){background:rgba(28,33,62,0.45)!important;}';
+document.head.appendChild(st);
+
+// 2. Fix Box Error in #1 Viral Swirl
+setTimeout(function(){
+  var firstRow = document.querySelector('#swList .rtxt');
+  var firstBtn = document.querySelector('#swList .bcopy');
+  if (firstRow && firstBtn) {
+    var val = document.getElementById('inp').value || 'Create Text';
+    var cleanSwirl = '✍͜͡● 𝐂𝐫𝐞𝐚𝐭𝐞 𝐓𝐞𝐱𝐭 ✍͜͡●'.replace('𝐂𝐫𝐞𝐚𝐭𝐞 𝐓𝐞𝐱𝐭', val);
+    firstRow.innerText = cleanSwirl;
+    firstBtn.setAttribute('onclick', "cp('" + cleanSwirl.replace(/'/g, "\\'") + "', this)");
+  }
+}, 200);
+var hd = document.querySelector('header');
+if (hd) {
+  var lv = document.createElement('div');
+  lv.style.cssText = 'margin-bottom:10px;';
+  lv.innerHTML = '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#34d399;padding:3px 12px;border-radius:20px;font-size:11.5px;font-weight:800;"><span style="width:7px;height:7px;background:#10b981;border-radius:50%;display:inline-block;"></span><span id="liveUsr">446</span>+ Live Users</span>';
+  hd.insertBefore(lv, hd.firstChild);
+  setInterval(function(){ var e = document.getElementById('liveUsr'); if(e) e.innerText = 405 + Math.floor(Math.random()*145); }, 3200);
+}
+
+var ft = document.querySelector('footer');
+if (ft) {
+  ft.innerHTML = '<div class="opill">👑 OFFICIAL VIP PLATFORM</div><h3>FONTGENERATE.IN</h3><p style="font-size:13px;color:#cbd5e1;margin-top:6px;">Developer • Managed &amp; Owned by <strong style="font-size:17px;color:#fde047;letter-spacing:1px;">DEEP</strong></p><p style="margin-top:6px;font-size:12.5px;color:#64748b;">© 2026 FontGenerate.in • All Rights Reserved</p>';
+}
+
+
+if (typeof syms !== 'undefined' && syms.swirls) {
+  syms.swirls = ['✍͜͡●','●͜͡✍','✍͜͡☆','☆͜͡✍','✍͜͡♡','♡͜͡✍','✍͜͡♛','♛͜͡✍','✍͜͡☬','☬͜͡✍','꧁','꧂','༒','☬','༄ᶦᶰᵈ᭄','࿐','亗','『','』','【','】','༺','༻','ཌ','ད','么','乡','乂','×͜×','╰‿╯','๖ۣۜZ','★彡','彡★','▬▬▬','═══','───','•••','•.¸♡','♡¸.•','★·.·´¯`·.·★','╔═══❖','❖═══╗','◥▬▭','▭▬◤','꧁☆☬','☬☆꧂','༺❀','❀༻','꧁✿','✿꧂','꧁♡','♡꧂','ʚĭɞ','ღ','დ','❦','❧','❣','👑⃟⃟','🔥⃟⃟','⚡⃟⃟','💀⃟⃟','🦋⃟⃟','💖⃟⃟','☬⃟⃟','★⃟⃟','✿⃟⃟','♛⃟⃟','๖ۣۜƤ','๖ۣۜK','๖ۣۜQ','๖ۣۜJ','๖ۣۜD','ᷝ','ⷨ','ᷴ','ᷣ','ͭ','ͦ','ͥ','ͧ','ͬ','⃜','͢','⃪','︻デ═一','▄︻̷̿┻̿═━一','︻╦╤─','──╤╦︻','╾━╤デ╦︻','⌐╦╦═─','⌖','⚔️','☠︎'];
+  shSym('swirls');
+}
+var proCss = document.createElement('style');
+proCss.id = 'darkProCss';
+proCss.innerHTML = 'body{background:#090b10!important;} #inp{background:#121622!important;border:2px solid #fde047!important;color:#ffffff!important;font-weight:700!important;box-shadow:0 0 15px rgba(253,224,71,0.22)!important;} .row,.brow{background:#111520!important;border:1px solid #1e2536!important;margin:8px 10px!important;border-radius:12px!important;} .row:nth-child(even),.brow:nth-child(even){background:#151a28!important;} .rtxt{color:#fde047!important;font-size:18px!important;font-weight:700!important;text-shadow:0 0 10px rgba(253,224,71,0.28)!important;} .bcopy{background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#090b10!important;font-weight:900!important;} .bcopy.ok{background:#10b981!important;color:#fff!important;}';
+document.head.appendChild(proCss);
+
+setTimeout(function(){
+  var oldLive = document.getElementById('liveUsr');
+  if (oldLive && oldLive.parentElement && oldLive.parentElement.parentElement) {
+    var bar = oldLive.parentElement.parentElement;
+    bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px;';
+    var btn = document.createElement('button');
+    btn.id = 'themeBtn';
+    btn.innerText = '☀️ Light Mode';
+    btn.style.cssText = 'background:rgba(251,191,36,0.16);border:1px solid #fbbf24;color:#fde047;padding:4px 12px;border-radius:20px;font-size:11.5px;font-weight:800;cursor:pointer;';
+    btn.onclick = function() {
+      var lt = document.getElementById('lightThemeStyle');
+      if (!lt) {
+        btn.innerText = '🌙 Dark Mode';
+        btn.style.background = '#1e293b';
+        btn.style.color = '#ffffff';
+        lt = document.createElement('style');
+        lt.id = 'lightThemeStyle';
+        lt.innerHTML = 'body{background:#f1f5f9!important;color:#0f172a!important;} header{background:linear-gradient(180deg,#ffffff,#e2e8f0)!important;border-bottom:1px solid #cbd5e1!important;} h1{background:linear-gradient(135deg,#0f172a,#7c3aed,#db2777)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;} .sub{color:#475569!important;} .nav,.sticky,.sbar,.tabs{background:#ffffff!important;border-color:#cbd5e1!important;} .nav a,.tab{background:#f1f5f9!important;color:#1e293b!important;border-color:#cbd5e1!important;} .tab.on,.nav a.hot{background:linear-gradient(135deg,#f59e0b,#ec4899)!important;color:#fff!important;} #inp,input,select{background:#ffffff!important;color:#0f172a!important;border-color:#ec4899!important;box-shadow:none!important;} .row,.brow{background:#ffffff!important;border:1px solid #e2e8f0!important;box-shadow:0 2px 6px rgba(0,0,0,0.04)!important;} .rtxt,.bbody{color:#0f172a!important;text-shadow:none!important;} .sym{background:#ffffff!important;color:#0f172a!important;border-color:#cbd5e1!important;} .bmore{background:#e2e8f0!important;color:#0f172a!important;} footer{background:#ffffff!important;border-top:1px solid #cbd5e1!important;} footer h3{color:#0f172a!important;}';
+        document.head.appendChild(lt);
+      } else {
+        btn.innerText = '☀️ Light Mode';
+        btn.style.background = 'rgba(251,191,36,0.16)';
+        btn.style.color = '#fde047';
+        lt.remove();
+      }
+    };
+    bar.appendChild(btn);
+  }
+}, 150);
+var fixEven = document.createElement('style');
+fixEven.innerHTML = 'body:has(#lightThemeStyle) .row:nth-child(even), body:has(#lightThemeStyle) .brow:nth-child(even) { background: #ffffff !important; }';
+document.head.appendChild(fixEven);
+var universalLight = document.createElement('style');
+universalLight.innerHTML = `
+  body.light-mode, body.light-mode * {
+    text-shadow: none !important;
+  }
+  body.light-mode, body.light-mode .main, body.light-mode .swrap, body.light-mode .g2 {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+  }
+  body.light-mode header, body.light-mode footer, body.light-mode .nav, body.light-mode .sticky,
+  body.light-mode .sbar, body.light-mode .tabs, body.light-mode .row, body.light-mode .brow,
+  body.light-mode div[class*="row"], body.light-mode .sym, body.light-mode input, body.light-mode select {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  body.light-mode h1, body.light-mode h2, body.light-mode h3, body.light-mode .rtxt,
+  body.light-mode .bbody, body.light-mode p, body.light-mode span, body.light-mode a {
+    background: transparent !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+  body.light-mode .bmeta {
+    -webkit-text-fill-color: #be185d !important;
+    color: #be185d !important;
+  }
+  body.light-mode .bcopy, body.light-mode .tab.on, body.light-mode .nav a.hot {
+    background: linear-gradient(135deg, #f59e0b, #ec4899) !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+`;
+document.head.appendChild(universalLight);
+
+setTimeout(function() {
+  var b = document.getElementById('themeBtn');
+  if (b) {
+    b.onclick = function() {
+      document.body.classList.toggle('light-mode');
+      var on = document.body.classList.contains('light-mode');
+      var lt = document.getElementById('lightThemeStyle');
+      if (lt) lt.remove();
+      b.innerText = on ? '🌙 Dark Mode' : '☀️ Light Mode';
+      b.style.background = on ? '#0f172a' : 'rgba(251,191,36,0.16)';
+      b.style.color = on ? '#ffffff' : '#fde047';
+    };
+  }
+}, 500);
+document.body.classList.add('light-mode');
+setTimeout(function() {
+  var b = document.getElementById('themeBtn');
+  if (b) {
+    b.innerText = '🌙 Dark Mode';
+    b.style.background = '#0f172a';
+    b.style.color = '#ffffff';
+  }
+}, 550);
+
+var topBadgeFix = document.createElement('style');
+topBadgeFix.innerHTML = `
+  body.light-mode .badge, body.light-mode .opill {
+    background: #fef3c7 !important;
+    border: 1.5px solid #d97706 !important;
+    -webkit-text-fill-color: #92400e !important;
+    color: #92400e !important;
+    box-shadow: 0 2px 6px rgba(217,119,6,0.18) !important;
+  }
+  body.light-mode header h1 {
+    background: linear-gradient(135deg, #0f172a, #6d28d9, #be185d) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  body.light-mode header .sub {
+    -webkit-text-fill-color: #1e293b !important;
+    color: #1e293b !important;
+    font-weight: 600 !important;
+  }
+`;
+document.head.appendChild(topBadgeFix);
+var baseSwirlLeft = ['✍͜͡●','✍͜͡☆','✍͜͡♡','✍͜͡♛','✍͜͡☬','✍͜͡✿','✍͜͡⚡','✍͜͡★','✍͜͡🦋','✍͜͡🔥','꧁','꧁༒','꧁༒☬','꧁☆','꧁✿','꧁♡','༺','༺❀','༺ཌ༈','『','【','〖','〔','《','〈','★彡','•.¸♡','★·.·´¯`·.·★','╔═══❖','◥▬▭','◦•●◉✿','••¤(`×[¤','—(••÷[','•?((¯°·._.•','ıllıllı','◄◈►','༄ᶦᶰᵈ᭄','亗','么・','×͜×','╰‿╯','๖ۣۜZ','♛','👑','⚡','🔥','💎','🦋','🌸','☬','༒','★','☆','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰'];
+var baseSwirlRight = ['●͜͡✍','☆͜͡✍','♡͜͡✍','♛͜͡✍','☬͜͡✍','✿͜͡✍','⚡͜͡✍','★͜͡✍','🦋͜͡✍','🔥͜͡✍','꧂','༒꧂','☬༒꧂','☆꧂','✿꧂','♡꧂','༻','❀༻','༈ད༻','』','】','〗','〕','》','〉','彡★','♡¸.•','★·.·´¯`·.·★','❖═══╗','▭▬◤','✿◉●•◦','¤]×´)¤••',']÷••)—','•._.·°¯))؟•','ıllıllı','◄◈►','࿐','亗','乡','×͜×','╰‿╯','๖ۣۜZ','♛','👑','⚡','🔥','💎','🦋','🌸','☬','༒','★','☆','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰'];
+var midConnectors = ['▬▬▬','═══','───','•••','···','⋆⋆⋆','❖❖❖','♡','★','⚡','☬','✿','🦋','🔥','👑','༒','✦','◈','◇','◆','▄︻̷̿┻̿═━一','︻デ═一','⚔️','☠︎','ᷝ','ⷨ','ᷴ','ᷣ','ͭ','ͦ','ͥ','ͧ','ͬ','⃜','͢','⃪'];
+
+var all600Swirls = [].concat(baseSwirlLeft, baseSwirlRight, midConnectors);
+for (var i = 0; i < baseSwirlLeft.length; i++) {
+  for (var j = 0; j < 10; j++) {
+    var m = midConnectors[(i + j) % midConnectors.length];
+    var r = baseSwirlRight[(i + j) % baseSwirlRight.length];
+    all600Swirls.push(baseSwirlLeft[i] + m + r);
+    if (all600Swirls.length >= 620) break;
+  }
+  if (all600Swirls.length >= 620) break;
+}
+
+function load600Swirls() {
+  var wrap = document.querySelector('.swrap');
+  if (!wrap) return;
+  wrap.style.maxHeight = '320px';
+  wrap.style.overflowY = 'auto';
+  wrap.innerHTML = all600Swirls.map(function(s) {
+    return '<button class="sym" onclick="addS(\'' + s.replace(/'/g, "\\'") + '\')">' + s + '</button>';
+  }).join('');
+}
+
+setTimeout(function() {
+  load600Swirls();
+  document.querySelectorAll('.tabs .tab').forEach(function(t) {
+    if (t.innerText.indexOf('Swirls') !== -1) {
+      t.innerText = '✍͜͡● Swirls (600+)';
+      t.addEventListener('click', function() { setTimeout(load600Swirls, 20); });
+    }
+  });
+}, 650);
+var mLink = document.createElement('link');
+mLink.rel = 'manifest';
+mLink.href = '/manifest.json';
+document.head.appendChild(mLink);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(function(){});
+}
+
+var deferredPrompt;
+var instBtn = document.createElement('button');
+instBtn.innerText = '📲 Install App';
+instBtn.style.cssText = 'display:none;position:fixed;bottom:22px;right:16px;z-index:9999;background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:11px 18px;border-radius:30px;font-weight:900;font-size:13.5px;box-shadow:0 6px 20px rgba(16,185,129,0.5);cursor:pointer;';
+document.body.appendChild(instBtn);
+
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  instBtn.style.display = 'block';
+});
+
+instBtn.addEventListener('click', function() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function() {
+      instBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+  }
+});
+setTimeout(function() {
+  if (typeof instBtn !== 'undefined') {
+    instBtn.style.display = 'block';
+    instBtn.onclick = function() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+      } else {
+        alert('📲 App Install Karn Layi:\n\nBrowser de uppar/thalle 3 dots (⋮) te click karo te "Install app" ya "Add to Home screen" dabao!');
+      }
+    };
+  }
+}, 1000);
+
+</script>
+</body>
+</html>
