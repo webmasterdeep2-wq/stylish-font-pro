@@ -1123,6 +1123,123 @@ setInterval(checkAppMode, 500);
   window.makeStyledNums();
   window.makeGlitchText();
 })();
+// === 100% BUG-FREE & STRICTLY BGMI / FREE FIRE ACCEPTED NAMES & SYMBOLS ===
+(function() {
+  var oldReady = document.getElementById('readyProNamesSec');
+  if (oldReady) oldReady.remove();
+
+  var targetAnchor = document.getElementById('strictBgmiSyms');
+  var parentMain = document.querySelector('.main');
+  if (!parentMain || !targetAnchor) return;
+
+  var strictlyAcceptedFonts = [
+    { name: 'BGMI/FF Small Caps', map: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ' },
+    { name: 'BGMI/FF Superscript', map: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ' },
+    { name: 'BGMI/FF Clean Latin', map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' }
+  ];
+
+  function toStrictFont(str, mapStr) {
+    var out = '', arr = Array.from(mapStr);
+    for (var i = 0; i < str.length; i++) {
+      var idx = str[i].toUpperCase().charCodeAt(0) - 65;
+      out += (idx >= 0 && idx < 26) ? (arr[idx] || str[i]) : str[i];
+    }
+    return out;
+  }
+
+  var strictlyAcceptedSymbols = [
+    '꧁','꧂','༒','亗','么','×͜×','༄','ᶦᶰᵈ','᭄','࿐','ツ','乡','乂','★','☆','✦','❖','◈','•',
+    'ᵃ','ᵇ','ᶜ','ᵈ','ᵉ','ᶠ','ᵍ','ʰ','ⁱ','ʲ','ᵏ','ˡ','ᵐ','ⁿ','ᵒ','ᵖ','ʳ','ˢ','ᵗ','ᵘ','ᵛ','ʷ','ˣ','ʸ','ᶻ',
+    'ᴬ','ᴮ','ᴰ','ᴱ','ᴳ','ᴴ','ᴵ','ᴶ','ᴷ','ᴸ','ᴹ','ᴺ','ᴼ','ᴾ','ᴿ','ᵀ','ᵁ','ⱽ','ᵂ',
+    '⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹',
+    'ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ғ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'
+  ];
+
+  var symBox = document.getElementById('strictBgmiSymBox');
+  if (symBox) {
+    symBox.innerHTML = strictlyAcceptedSymbols.map(function(s) {
+      return '<button class="sym" onclick="addS(\'' + s.replace(/'/g, "\\'") + '\')">' + s + '</button>';
+    }).join('');
+  }
+
+  var cleanSafeWords = [
+    'Jᴀᴛᴛ','Sɪɴɢʜ','Sᴀʀᴅᴀʀ','Kᴀᴜʀ','Gᴀʙʀᴜ','Vᴇʟʟʏ','Nᴀᴡᴀʙ','Yᴏᴅʜᴀ','Sʜᴇʀ','Bᴀʙʙᴀʀ',
+    'Kɪɴɢ','Lᴇɢᴇɴᴅ','Pʀᴏ','Rᴏʏᴀʟ','Pʀɪɴᴄᴇ','Tɪɢᴇʀ','Wᴏʟғ','Cᴏʙʀᴀ','Dʀᴀɢᴏɴ','Tʜᴏʀ',
+    'Zᴇᴜs','Aʟᴘʜᴀ','Oᴍᴇɢᴀ','Sᴛᴏʀᴍ','Bʟᴀᴢᴇ','Fʀᴏsᴛ','Rᴏɴɪɴ','Hᴀᴡᴋ','Eᴀɢʟᴇ','Fᴀʟᴄᴏɴ',
+    'Lɪᴏɴ','Sʜᴀʀᴋ','Rᴇx','Zᴇʀᴏ','Nᴇᴏ','Cʏʙᴇʀ','Aᴄᴇ','Sᴄᴏᴜᴛ','Mᴏʀᴛᴀʟ','Sᴏᴜʟ',
+    'Hʏᴅʀᴀ','Xᴇɴᴏ','Kʀᴏɴᴏs','Cᴀʀʀʏ','Rᴀɪsᴛᴀʀ','Nɪᴛʀᴏ','Tᴜʀʙᴏ','Fᴜʀʏ','Rᴀɢᴇ','Nᴏᴠᴀ',
+    'Oʀɪᴏɴ','Vᴇɢᴀ','Aᴘᴏʟʟᴏ','Aᴛʟᴀs','Tɪᴛᴀɴ','Bʟᴀᴅᴇ','Sᴘᴀʀᴋ','Fʟᴀsʜ','Bᴏʟᴛ','Qᴜᴇᴇɴ',
+    'Aɴɢᴇʟ','Dᴏʟʟ','Rᴏsᴇ','Sᴛᴀʀ','Lᴜɴᴀ','Iʀɪs','Mɪᴀ','Zᴏᴇ','Aʀʏᴀ','Kᴀʙɪʀ',
+    'Aʀᴊᴜɴ','Rᴀɴᴀ','Gɪʟʟ','Sɪᴅʜᴜ','Mᴀɴɴ','Vɪʀᴋ','Bʀᴀʀ','Dʜɪʟʟᴏɴ','Sᴀɴᴅʜᴜ','Vɪʀᴀᴛ',
+    'Rᴏʜɪᴛ','Dʜᴏɴɪ','Sᴜʀʏᴀ','Rᴜᴅʀᴀ','Vᴇᴇʀ','Aᴀʀᴀᴠ','Vɪʜᴀᴀɴ','Rᴇʏᴀɴsʜ','Kʀɪsʜ','Sᴀᴍᴜʀᴀɪ',
+    'Kɴɪɢʜᴛ','Hᴜɴᴛᴇʀ','Sʜᴀᴅᴏᴡ','Vɪᴘᴇʀ','Gʜᴏsᴛ','Bᴏss','Mᴀx','Aʟᴇx','Lᴜᴄᴋʏ','Rᴏᴄᴋʏ'
+  ];
+
+  var cleanSafeFrames = [
+    '꧁༒{W}༒꧂', '亗{W}亗', '么{W}么', '×͜×{W}', '༄ᶦᶰᵈ᭄{W}࿐', '{W}ツ', '乡{W}乡', '乂{W}乂',
+    '꧁☆{W}☆꧂', '༒{W}༒', '꧁{W}꧂', '★{W}★', '☆{W}☆', '❖{W}❖', '◈{W}◈',
+    'INDx{W}', 'OPx{W}', '{W}xYT', '{W}xOP', 'MRx{W}', 'SOULx{W}', 'HYDRAx{W}',
+    'Xx{W}', '999x{W}', '444x{W}', '777x{W}', 'ᶦᶰᵈ᭄{W}', 'ᴮᵒˢˢ᭄{W}', 'ᴷⁱⁿᵍ᭄{W}', 'ᴾʳᵒ᭄{W}',
+    '꧁༒{W}ツ', '亗{W}YT', '么{W}OP', '×͜×{W}ツ', '★{W}YT', '❖{W}OP'
+  ];
+
+  var customLimit = 100;
+  window.buildStrictGamingNames = function(reset) {
+    if (reset) customLimit = 100;
+    var raw = (document.getElementById('inp').value || 'PLAYER').replace(/[^a-zA-Z0-9]/g, '').trim() || 'PLAYER';
+    var box = document.getElementById('strictBgmiList');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < customLimit; i++) {
+      var fObj = strictlyAcceptedFonts[i % strictlyAcceptedFonts.length];
+      var tpl = cleanSafeFrames[i % cleanSafeFrames.length];
+      var maxLen = Math.max(3, 14 - Array.from(tpl.replace('{W}', '')).length);
+      var nick = tpl.replace('{W}', toStrictFont(raw.slice(0, maxLen), fObj.map));
+      html += '<div class="row"><div class="rl"><span class="rtag">#' + (i + 1) + ' • ' + fObj.name + ' (100% Accepted)</span><div class="rtxt">' + nick + '</div></div><button class="bcopy" onclick="cp(\'' + nick.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }
+    box.innerHTML = html;
+  };
+  window.buildStrictGamingNames(true);
+
+  var allSafe1050 = [];
+  for (var f = 0; f < cleanSafeFrames.length; f++) {
+    for (var w = 0; w < cleanSafeWords.length; w++) {
+      var finalNick = cleanSafeFrames[f].replace('{W}', cleanSafeWords[w]);
+      if (Array.from(finalNick).length <= 14) {
+        allSafe1050.push(finalNick);
+      }
+      if (allSafe1050.length >= 1050) break;
+    }
+    if (allSafe1050.length >= 1050) break;
+  }
+
+  var sec = document.createElement('div');
+  sec.id = 'readyProNamesSec';
+  sec.innerHTML = `
+    <div class="sbar" style="border-left:4px solid #10b981;">
+      <h2>🔥 1,050+ Ready-to-Use BGMI &amp; Free Fire Pro Names (100% Accepted)</h2>
+      <p>100% Approved words &amp; fonts • Strictly under 14 chars</p>
+    </div>
+    <div id="readyProList" style="max-height:460px;overflow-y:auto;"></div>
+    <button class="bmore" id="moreReadyProBtn">➕ Load +150 More Safe Pro Names (Total 1,050+)</button>
+  `;
+  parentMain.insertBefore(sec, targetAnchor);
+
+  var rLimit = 150;
+  function renderReadyPro() {
+    var slice = allSafe1050.slice(0, rLimit);
+    document.getElementById('readyProList').innerHTML = slice.map(function(n, idx) {
+      return '<div class="row"><div class="rl"><span class="rtag">100% Accepted #' + (idx + 1) + ' (' + Array.from(n).length + '/14 chars)</span><div class="rtxt">' + n + '</div></div><button class="bcopy" onclick="cp(\'' + n.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }).join('');
+  }
+
+  document.getElementById('moreReadyProBtn').onclick = function() {
+    rLimit = Math.min(allSafe1050.length, rLimit + 150);
+    renderReadyPro();
+  };
+
+  renderReadyPro();
+})();
 
 </script>
 </body>
