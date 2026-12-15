@@ -660,6 +660,18 @@ instBtn.addEventListener('click', function() {
     });
   }
 });
+setTimeout(function() {
+  if (typeof instBtn !== 'undefined') {
+    instBtn.style.display = 'block';
+    instBtn.onclick = function() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+      } else {
+        alert('📲 App Install Karn Layi:\n\nBrowser de uppar/thalle 3 dots (⋮) te click karo te "Install app" ya "Add to Home screen" dabao!');
+      }
+    };
+  }
+}, 1000);
 
 </script>
 </body>
