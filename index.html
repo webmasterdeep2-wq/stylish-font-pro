@@ -673,6 +673,263 @@ setTimeout(function() {
   }
 }, 1000);
 
+</script><script>
+(function() {
+  // 1. Hide Install Button ONLY inside Installed Phone App
+  function hideInApp() {
+    var inApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    var btn = document.getElementById('instBtn');
+    if (inApp && btn) btn.style.setProperty('display', 'none', 'important');
+  }
+  hideInApp();
+  setInterval(hideInApp, 400);
+
+  // 2. Dedicated BGMI & Free Fire Section (Custom Name Box + 1,050+ List + All BGMI Symbols)
+  setTimeout(function() {
+    var mainBox = document.querySelector('.main');
+    var s1 = document.getElementById('s1');
+    if (!mainBox) return;
+
+    var old = document.getElementById('bgmiProHub');
+    if (old) old.remove();
+
+    // Add 2 Separate Top Nav Options
+    var nav = document.querySelector('.nav');
+    if (nav && !document.getElementById('navBgmiList')) {
+      var b1 = document.createElement('a');
+      b1.id = 'navBgmiList';
+      b1.href = '#bgmiProHub';
+      b1.className = 'hot';
+      b1.innerText = '🎮 BGMI/FF 1000+ Names';
+
+      var b2 = document.createElement('a');
+      b2.id = 'navBgmiSyms';
+      b2.href = '#bgmiOnlySymSec';
+      b2.innerText = '🎯 BGMI/FF All Symbols';
+
+      nav.insertBefore(b2, nav.firstChild);
+      nav.insertBefore(b1, nav.firstChild);
+    }
+
+    // Strictly BGMI & Free Fire Accepted Fonts ONLY (No rejected fancy fonts)
+    var bgmiFonts = [
+      { name: 'BGMI/FF Normal Caps', map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
+      { name: 'BGMI/FF Small Caps', map: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ' },
+      { name: 'BGMI/FF Mini Superscript', map: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ' }
+    ];
+
+    function toBgmiFont(str, mapStr) {
+      var out = '', arr = Array.from(mapStr);
+      for (var i = 0; i < str.length; i++) {
+        var ch = str[i];
+        var idx = ch.toUpperCase().charCodeAt(0) - 65;
+        out += (idx >= 0 && idx < 26) ? (arr[idx] || ch) : ch;
+      }
+      return out;
+    }
+
+    // Most Popular Words Players Use in BGMI & Free Fire
+    var popularNames = [
+      'JATT','SINGH','SARDAR','KAUR','GABRU','VELLY','NAWAB','YODHA','SHER','BABBAR',
+      'KING','LEGEND','PRO','ROYAL','PRINCE','TIGER','WOLF','COBRA','DRAGON','THOR',
+      'ZEUS','ALPHA','OMEGA','STORM','BLAZE','FROST','RONIN','HAWK','EAGLE','FALCON',
+      'LION','SHARK','REX','ZERO','NEO','CYBER','ACE','SCOUT','MORTAL','SOUL',
+      'HYDRA','XENO','KRONOS','CARRY','RAISTAR','NITRO','TURBO','FURY','RAGE','NOVA',
+      'ORION','VEGA','APOLLO','ATLAS','TITAN','BLADE','SPARK','FLASH','BOLT','QUEEN',
+      'ANGEL','DOLL','ROSE','STAR','LUNA','IRIS','MIA','ZOE','ARYA','KABIR',
+      'ARJUN','RANA','GILL','SIDHU','MANN','VIRK','BRAR','DHILLON','SANDHU','VIRAT',
+      'ROHIT','DHONI','SURYA','RUDRA','VEER','AARAV','VIHAAN','REYANSH','KRISH','BOSS',
+      'HUNTER','SHADOW','VIPER','GHOST','MAX','ALEX','LUCKY','ROCKY','SAMURAI','KNIGHT',
+      'JOKER','SNIPER','MAFIA','DEVIL','TOXIC','DARK','KILLER','BEAST','REAPER','VENOM'
+    ];
+
+    // Strictly BGMI & Free Fire Accepted Clan Frames
+    var bgmiTags = [
+      ['꧁༒','༒꧂'], ['亗','亗'], ['么','么'], ['×͜×',''], ['༄ᶦᶰᵈ᭄','࿐'],
+      ['','ツ'], ['乡','乡'], ['乂','乂'], ['INDx',''], ['OPx',''],
+      ['','xYT'], ['','xOP'], ['MRx',''], ['SOULx',''], ['GODLx',''],
+      ['HYDRAx',''], ['Xx',''], ['999x',''], ['444x',''], ['777x',''],
+      ['ᶦᶰᵈ᭄',''], ['ᴮᵒˢˢ᭄',''], ['ᴷⁱⁿᵍ᭄',''], ['ᴾʳᵒ᭄',''], ['꧁','꧂'],
+      ['༒','༒'], ['★','★'], ['☆','☆'], ['❖','❖'], ['◈','◈'],
+      ['꧁༒','ツ'], ['亗','YT'], ['么','OP'], ['×͜×','ツ'], ['★','YT'], ['❖','OP']
+    ];
+
+    // Useful BGMI & Free Fire Symbols ONLY
+    var usefulBgmiSymbols = [
+      '꧁','꧂','༒','亗','么','×͜×','༄','ᶦᶰᵈ','᭄','࿐','ツ','乡','乂','★','☆','✦','❖','◈','•',
+      'ᴮᵒˢˢ','ᴷⁱⁿᵍ','ᴾʳᵒ','ᴳᵒᵈ','ᴸᵉᵍᵉⁿᵈ',
+      'ᵃ','ᵇ','ᶜ','ᵈ','ᵉ','ᶠ','ᵍ','ʰ','ⁱ','ʲ','ᵏ','ˡ','ᵐ','ⁿ','ᵒ','ᵖ','ʳ','ˢ','ᵗ','ᵘ','ᵛ','ʷ','ˣ','ʸ','ᶻ',
+      'ᴬ','ᴮ','ᴰ','ᴱ','ᴳ','ᴴ','ᴵ','ᴶ','ᴷ','ᴸ','ᴹ','ᴺ','ᴼ','ᴾ','ᴿ','ᵀ','ᵁ','ⱽ','ᵂ',
+      '⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹',
+      'ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ғ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'
+    ];
+
+    // Generate 1,050+ Ready-to-Use BGMI & FF Names (Both Normal Caps & Small Caps, <= 14 chars)
+    var all1050 = [];
+    for (var t = 0; t < bgmiTags.length; t++) {
+      for (var w = 0; w < popularNames.length; w++) {
+        var word = (t % 2 === 0) ? popularNames[w] : toBgmiFont(popularNames[w], bgmiFonts[1].map);
+        var nick = bgmiTags[t][0] + word + bgmiTags[t][1];
+        if (Array.from(nick).length <= 14) {
+          all1050.push(nick);
+        }
+        if (all1050.length >= 1080) break;
+      }
+      if (all1050.length >= 1080) break;
+    }
+
+    var hub = document.createElement('div');
+    hub.id = 'bgmiProHub';
+    hub.innerHTML =
+      '<div class="sbar" style="scroll-margin-top:75px;border-left:4px solid #10b981;">' +
+        '<h2>🎮 Create Your BGMI &amp; Free Fire Name (100% Accepted Fonts)</h2>' +
+        '<p>Type your name below — shows ONLY BGMI &amp; Free Fire accepted fonts &amp; clan tags (Max 14 chars)</p>' +
+      '</div>' +
+      '<div style="padding:10px 12px;background:#0d1021;">' +
+        '<div style="display:flex;gap:8px;">' +
+          '<input type="text" id="bgmiCustomInp" value="JATT" placeholder="Create your BGMI / FF name here..." style="border-color:#10b981;">' +
+          '<button class="clr" id="bgmiClrBtn">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="bgmiCustomOut" style="max-height:320px;overflow-y:auto;"></div>' +
+
+      '<div class="sbar" style="border-left:4px solid #38bdf8;">' +
+        '<h2>🔥 1,050+ Popular BGMI &amp; Free Fire Name List (100% Working)</h2>' +
+        '<p>Most popular gaming names players use • Tap COPY directly</p>' +
+      '</div>' +
+      '<div id="bgmiReadyOut" style="max-height:400px;overflow-y:auto;"></div>' +
+      '<button class="bmore" id="bgmiMoreBtn">➕ Load +150 More BGMI / FF Names (Total 1,050+)</button>' +
+
+      '<div class="sbar" id="bgmiOnlySymSec" style="scroll-margin-top:75px;border-left:4px solid #f59e0b;">' +
+        '<h2>🎯 BGMI &amp; Free Fire All Useful Symbols (Separate Vault)</h2>' +
+        '<p>Tap any symbol to add it straight into your BGMI / FF name box above</p>' +
+      '</div>' +
+      '<div class="swrap" id="bgmiOnlySymGrid" style="max-height:250px;overflow-y:auto;"></div>';
+
+    mainBox.insertBefore(hub, s1 || mainBox.firstChild);
+
+    // Copy helper
+    function copyGameText(txt, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function(){});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (btn) {
+        var oldT = btn.innerText;
+        btn.innerText = 'COPIED!';
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.innerText = oldT; btn.classList.remove('ok'); }, 1100);
+      }
+    }
+
+    // Render Useful BGMI/FF Symbols (Tapping adds to BGMI Name Input Box)
+    var symGrid = document.getElementById('bgmiOnlySymGrid');
+    usefulBgmiSymbols.forEach(function(sym) {
+      var b = document.createElement('button');
+      b.className = 'sym';
+      b.textContent = sym;
+      b.onclick = function() {
+        var box = document.getElementById('bgmiCustomInp');
+        box.value += sym;
+        renderBgmiCustom();
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+      symGrid.appendChild(b);
+    });
+
+    // Render Custom BGMI/FF Name Generator (ONLY BGMI/FF accepted fonts)
+    function renderBgmiCustom() {
+      var raw = (document.getElementById('bgmiCustomInp').value || 'PLAYER').trim();
+      var clean = raw.replace(/[^a-zA-Z0-9]/g, '') || 'PLAYER';
+      var outBox = document.getElementById('bgmiCustomOut');
+      outBox.innerHTML = '';
+
+      for (var i = 0; i < 45; i++) {
+        var fObj = bgmiFonts[i % bgmiFonts.length];
+        var tag = bgmiTags[i % bgmiTags.length];
+        var maxAllowed = Math.max(3, 14 - Array.from(tag[0] + tag[1]).length);
+        var nick = tag[0] + toBgmiFont(clean.slice(0, maxAllowed), fObj.map) + tag[1];
+
+        var r = document.createElement('div');
+        r.className = 'row';
+        var rl = document.createElement('div');
+        rl.className = 'rl';
+        var rt = document.createElement('span');
+        rt.className = 'rtag';
+        rt.textContent = '#' + (i + 1) + ' • ' + fObj.name + ' (' + Array.from(nick).length + '/14 chars)';
+        var rx = document.createElement('div');
+        rx.className = 'rtxt';
+        rx.textContent = nick;
+        rl.appendChild(rt);
+        rl.appendChild(rx);
+
+        var btn = document.createElement('button');
+        btn.className = 'bcopy';
+        btn.textContent = 'COPY';
+        (function(n, bEl) {
+          btn.onclick = function() { copyGameText(n, bEl); };
+        })(nick, btn);
+
+        r.appendChild(rl);
+        r.appendChild(btn);
+        outBox.appendChild(r);
+      }
+    }
+
+    // Render 1,050+ Ready Popular BGMI/FF List
+    var readyShown = 120;
+    function renderBgmiReady() {
+      var rBox = document.getElementById('bgmiReadyOut');
+      rBox.innerHTML = '';
+      var slice = all1050.slice(0, readyShown);
+      slice.forEach(function(nick, idx) {
+        var r = document.createElement('div');
+        r.className = 'row';
+        var rl = document.createElement('div');
+        rl.className = 'rl';
+        var rt = document.createElement('span');
+        rt.className = 'rtag';
+        rt.textContent = 'BGMI/FF Popular #' + (idx + 1) + ' (' + Array.from(nick).length + '/14 chars)';
+        var rx = document.createElement('div');
+        rx.className = 'rtxt';
+        rx.textContent = nick;
+        rl.appendChild(rt);
+        rl.appendChild(rx);
+
+        var btn = document.createElement('button');
+        btn.className = 'bcopy';
+        btn.textContent = 'COPY';
+        (function(n, bEl) {
+          btn.onclick = function() { copyGameText(n, bEl); };
+        })(nick, btn);
+
+        r.appendChild(rl);
+        r.appendChild(btn);
+        rBox.appendChild(r);
+      });
+    }
+
+    document.getElementById('bgmiCustomInp').addEventListener('input', renderBgmiCustom);
+    document.getElementById('bgmiClrBtn').onclick = function() {
+      document.getElementById('bgmiCustomInp').value = '';
+      renderBgmiCustom();
+    };
+    document.getElementById('bgmiMoreBtn').onclick = function() {
+      readyShown = Math.min(all1050.length, readyShown + 150);
+      renderBgmiReady();
+    };
+
+    renderBgmiCustom();
+    renderBgmiReady();
+  }, 450);
+})();
 </script>
+
 </body>
 </html>
