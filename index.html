@@ -674,6 +674,26 @@ setTimeout(function() {
     };
   }
 }, 1000);
+// All-Browser PWA Install Controller
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  window.deferredPrompt = e;
+  if (typeof instBtn !== 'undefined') {
+    instBtn.style.display = 'block';
+    instBtn.innerText = '📲 Install App';
+    instBtn.onclick = function() {
+      window.deferredPrompt.prompt();
+      window.deferredPrompt.userChoice.then(function() {
+        instBtn.style.display = 'none';
+        window.deferredPrompt = null;
+      });
+    };
+  }
+});
+
+window.addEventListener('appinstalled', function() {
+  if (typeof instBtn !== 'undefined') instBtn.style.display = 'none';
+});
 
 </script>
 </body>
