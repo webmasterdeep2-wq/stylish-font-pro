@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fontgenerate-v4';
+const CACHE_NAME = 'fontgenerate-v99';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
