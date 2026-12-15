@@ -694,6 +694,20 @@ window.addEventListener('beforeinstallprompt', function(e) {
 window.addEventListener('appinstalled', function() {
   if (typeof instBtn !== 'undefined') instBtn.style.display = 'none';
 });
+// Override & remove old alert completely
+window.alert = function() {};
+if (typeof instBtn !== 'undefined') {
+  instBtn.style.display = 'none';
+  instBtn.onclick = function() {
+    if (window.deferredPrompt) {
+      window.deferredPrompt.prompt();
+      window.deferredPrompt.userChoice.then(function() {
+        instBtn.style.display = 'none';
+        window.deferredPrompt = null;
+      });
+    }
+  };
+}
 
 </script>
 </body>
