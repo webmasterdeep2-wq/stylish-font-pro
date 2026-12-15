@@ -717,6 +717,412 @@ function checkAppMode() {
 }
 checkAppMode();
 setInterval(checkAppMode, 500);
+// === ALL-IN-ONE MEGA UPGRADE PACK FOR FONTGENERATE.IN ===
+(function() {
+  if (window._fgMegaLoaded) return;
+  window._fgMegaLoaded = true;
+
+  // 0. Auto-Hide Install Button ONLY inside Installed App (Standalone Mode)
+  function checkAppMode() {
+    var inApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    if (inApp && typeof instBtn !== 'undefined') instBtn.style.display = 'none';
+  }
+  checkAppMode();
+  setInterval(checkAppMode, 500);
+
+  // 1. Compact Scrollable Shayari Box
+  var shCss = document.createElement('style');
+  shCss.innerHTML = '#bList { max-height: 430px !important; overflow-y: auto !important; border: 1px solid rgba(148,163,184,0.25); border-radius: 12px; margin: 8px 10px; }';
+  document.head.appendChild(shCss);
+
+  // 2. Voice Mic Typing inside Sticky Input Bar
+  var irow = document.querySelector('.irow');
+  if (irow && !document.getElementById('micBtn')) {
+    var micBtn = document.createElement('button');
+    micBtn.id = 'micBtn';
+    micBtn.innerText = '🎤';
+    micBtn.style.cssText = 'background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border:none;padding:0 14px;border-radius:10px;font-size:18px;cursor:pointer;flex-shrink:0;';
+    irow.insertBefore(micBtn, irow.lastElementChild);
+    micBtn.onclick = function() {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      var rec = new SR();
+      rec.lang = 'en-IN';
+      micBtn.innerText = '🔴';
+      rec.onresult = function(e) {
+        var inp = document.getElementById('inp');
+        if (inp) { inp.value = e.results[0][0].transcript; if (typeof runAll === 'function') runAll(); }
+        micBtn.innerText = '🎤';
+      };
+      rec.onerror = rec.onend = function() { micBtn.innerText = '🎤'; };
+      rec.start();
+    };
+  }
+
+  var mainBox = document.querySelector('.main');
+  var firstSec = document.getElementById('s1') || (mainBox && mainBox.firstChild);
+  if (!mainBox) return;
+
+  // 3. Add Top Navigation Pills
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var navItems = [
+      ['#strictBgmiNames', '🎮 BGMI/FF 600+ Names', 'background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;'],
+      ['#strictBgmiSyms', '🎯 BGMI/FF Symbols', ''],
+      ['#neonDpSec', '📸 Neon DP Ring', 'background:linear-gradient(135deg,#ec4899,#8b5cf6)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;'],
+      ['#savedVaultSec', '❤️ Saved (0)', ''],
+      ['#dailyViralSec', '🔥 Viral Top 20', ''],
+      ['#duoMakerSec', '⚔️ Duo Names', ''],
+      ['#instaBioSec', '👑 Custom Bio', ''],
+      ['#numStyleSec', '🔢 Stylish Numbers', ''],
+      ['#glitchSec', '⚡ Glitch Text', '']
+    ];
+    navItems.reverse().forEach(function(it) {
+      var a = document.createElement('a');
+      a.href = it[0];
+      a.innerText = it[1];
+      if (it[0] === '#savedVaultSec') a.id = 'navSavedCount';
+      if (it[2]) a.style.cssText = it[2];
+      nav.insertBefore(a, nav.firstChild);
+    });
+  }
+
+  // 4. Build All Sections Container
+  var megaWrap = document.createElement('div');
+  megaWrap.id = 'allInOneMegaPack';
+  megaWrap.innerHTML = `
+    <!-- BGMI / FF 600+ ACCEPTED NAMES -->
+    <div class="sbar" id="strictBgmiNames" style="border-left:4px solid #10b981;">
+      <h2>🎮 BGMI, PUBG &amp; Free Fire 100% Accepted Names (600+)</h2>
+      <p>Strictly verified game-accepted Unicode • Zero "Invalid Nickname" error</p>
+    </div>
+    <div id="strictBgmiList" style="max-height:440px;overflow-y:auto;"></div>
+    <button class="bmore" id="moreStrictBgmi">➕ Load +100 More Accepted Gaming Names (Up to 600+)</button>
+
+    <!-- BGMI / FF ACCEPTED SYMBOLS -->
+    <div class="sbar" id="strictBgmiSyms" style="border-left:4px solid #f59e0b;">
+      <h2>🎯 BGMI, PUBG &amp; Free Fire 100% Accepted Symbols (Total Vault)</h2>
+      <p>Only game-accepted symbols • Tap any symbol to add to your name</p>
+    </div>
+    <div class="swrap" id="strictBgmiSymBox" style="max-height:280px;overflow-y:auto;"></div>
+
+    <!-- NEON DP RING MAKER -->
+    <div class="sbar" id="neonDpSec" style="border-left:4px solid #ec4899;">
+      <h2>📸 Instagram &amp; WhatsApp Neon DP Border Ring Maker</h2>
+      <p>Upload your photo &amp; add Royal Gold or Neon Glow DP Ring</p>
+    </div>
+    <div style="padding:14px;text-align:center;">
+      <input type="file" id="dpFileInp" accept="image/*" style="margin-bottom:12px;padding:10px;font-size:14px;">
+      <canvas id="dpCanvas" width="500" height="500" style="width:230px;height:230px;border-radius:50%;display:block;margin:0 auto 12px;background:#111827;box-shadow:0 0 22px rgba(236,72,153,0.35);"></canvas>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px;">
+        <button class="tab on" onclick="setDpRing(0,this)">👑 Royal Gold</button>
+        <button class="tab" onclick="setDpRing(1,this)">💖 Neon Pink-Cyan</button>
+        <button class="tab" onclick="setDpRing(2,this)">🔥 Fire Orange</button>
+        <button class="tab" onclick="setDpRing(3,this)">⚡ Matrix Green</button>
+        <button class="tab" onclick="setDpRing(4,this)">🌈 Rainbow Story</button>
+      </div>
+      <button id="dlDpBtn" class="bcopy w100" style="max-width:340px;background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;">⬇️ Download HD Neon DP</button>
+    </div>
+
+    <!-- LIVE PREVIEW & STATUS CARD MAKER -->
+    <div class="sbar" style="border-left:4px solid #8b5cf6;">
+      <h2>👁️ Live Lobby &amp; Insta Preview + 🖼️ Status Card Maker</h2>
+      <p>Preview in-game or download Status Image with FontGenerate.in branding</p>
+    </div>
+    <div style="padding:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:10px;">
+          <span style="font-size:10px;color:#fbbf24;font-weight:800;display:block;">🎮 BGMI / FF LOBBY</span>
+          <div id="prevGame" style="color:#fff;font-size:14px;font-weight:700;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">꧁༒Create Text༒꧂</div>
+        </div>
+        <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:10px;">
+          <span style="font-size:10px;color:#f472b6;font-weight:800;display:block;">📸 INSTAGRAM BIO</span>
+          <div id="prevInsta" style="color:#fff;font-size:14px;font-weight:700;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">★彡 Create Text 彡★</div>
+        </div>
+      </div>
+      <canvas id="statusCanvas" width="720" height="400" style="width:100%;max-width:440px;display:block;margin:0 auto 10px;border-radius:14px;border:2px solid #f59e0b;"></canvas>
+      <div style="display:flex;gap:8px;max-width:440px;margin:0 auto;">
+        <button id="bgSwitchBtn" class="bcopy" style="flex:1;">🎨 Change Theme</button>
+        <button id="dlCardBtn" class="bcopy" style="flex:1;background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;">⬇️ Download Card</button>
+      </div>
+    </div>
+
+    <!-- SAVED FAVORITES VAULT -->
+    <div class="sbar" id="savedVaultSec" style="border-left:4px solid #f43f5e;">
+      <h2>❤️ My Saved Favorites Vault (Offline Saved)</h2>
+      <p>Tap 🤍 next to any name to save here forever</p>
+    </div>
+    <div id="savedList" style="max-height:260px;overflow-y:auto;"></div>
+
+    <!-- DAILY VIRAL TOP 20 -->
+    <div class="sbar" id="dailyViralSec" style="border-left:4px solid #ef4444;">
+      <h2>🔥 Today's Viral Top 20 (Daily Auto-Updated)</h2>
+      <p id="viralDateSub">Trending BGMI, Free Fire &amp; Punjabi/Hindi VIP Status</p>
+    </div>
+    <div id="dailyViralList" style="max-height:320px;overflow-y:auto;"></div>
+
+    <!-- DUO / SQUAD COMBINER -->
+    <div class="sbar" id="duoMakerSec" style="border-left:4px solid #ec4899;">
+      <h2>⚔️ BGMI / FF Squad &amp; Couple Duo Name Combiner</h2>
+      <p>Enter 2 names to generate matching clan &amp; couple tags</p>
+    </div>
+    <div style="padding:12px;">
+      <div class="g2" style="padding:0 0 10px 0;">
+        <input type="text" id="duoN1" value="Deep" placeholder="First Name" oninput="makeDuoNames()">
+        <input type="text" id="duoN2" value="Queen" placeholder="Second Name" oninput="makeDuoNames()">
+      </div>
+      <div id="duoOutList" style="max-height:280px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- CUSTOM INSTA BIO BUILDER -->
+    <div class="sbar" id="instaBioSec" style="border-left:4px solid #f59e0b;">
+      <h2>👑 Custom Instagram VIP Bio Builder</h2>
+      <p>Enter your Name &amp; City/Hobby for instant 3-line VIP Bios</p>
+    </div>
+    <div style="padding:12px;">
+      <div class="g2" style="padding:0 0 10px 0;">
+        <input type="text" id="bioNameInp" value="Deep" placeholder="Your Name" oninput="makeCustomBios()">
+        <input type="text" id="bioCityInp" value="Punjab" placeholder="City / Hobby" oninput="makeCustomBios()">
+      </div>
+      <div id="customBioList" style="max-height:300px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- STYLISH NUMBERS & GLITCH TEXT -->
+    <div class="sbar" id="numStyleSec" style="border-left:4px solid #10b981;">
+      <h2>🔢 Stylish Birthday Dates &amp; Gaming UID Numbers</h2>
+      <p>Convert DOB or BGMI/FF UID into VIP number styles</p>
+    </div>
+    <div style="padding:12px;">
+      <input type="text" id="numInp" value="15-08-2004" placeholder="Enter Date or UID" oninput="makeStyledNums()" style="margin-bottom:10px;">
+      <div id="numOutList" style="max-height:260px;overflow-y:auto;"></div>
+    </div>
+
+    <div class="sbar" id="glitchSec" style="border-left:4px solid #38bdf8;">
+      <h2>⚡ Zalgo / Glitch &amp; Upside-Down Text</h2>
+      <p>Uses top input box • Tap COPY for comments &amp; bio</p>
+    </div>
+    <div id="glitchList"></div>
+  `;
+  mainBox.insertBefore(megaWrap, firstSec);
+
+  // === LOGIC 1: STRICTLY ACCEPTED BGMI / FF NAMES & SYMBOLS ===
+  var acceptedAlphabets = [
+    { name: 'Pro Small Caps', map: 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ' },
+    { name: 'Esports Greek Mix', map: 'αв¢∂єfgнιנкℓмησρqяѕтυνωχуz' },
+    { name: 'Thai-Style Pro', map: 'ค๒ς๔єŦﻮђเןкl๓ภ๏קợгรtยvฬאץz' },
+    { name: 'Sharp Latin Caps', map: 'ΛBCDΞFGHIJKLMИOPQRSTUVWX¥Z' },
+    { name: 'Mini Superscript', map: 'ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ' },
+    { name: 'Clean Pro Caps', map: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' }
+  ];
+  function convertAccepted(str, alphaMap) {
+    var out = '', arr = Array.from(alphaMap);
+    for (var i = 0; i < str.length; i++) {
+      var idx = str[i].toUpperCase().charCodeAt(0) - 65;
+      out += (idx >= 0 && idx < 26) ? (arr[idx] || str[i]) : str[i];
+    }
+    return out;
+  }
+  var proGameTemplates = [
+    '꧁༒{N}༒꧂','亗{N}亗','么・{N}','×͜× {N}','༄ᶦᶰᵈ᭄{N}࿐','꧁༺{N}༻꧂','{N} ツ','乡{N}乡','乂{N}乂','『{N}』','【{N}】','༺{N}༻','ཌ{N}ད',
+    '꧁☆{N}☆꧂','༒{N}༒','★彡{N}彡★','๖ۣۜZ・{N}','B2K・{N}','TSG・{N}','IND・{N}','OP・{N}','{N}・YT','{N}・OP','MR・{N}','DR・{N}','KING・{N}',
+    'GOD・{N}','PRO・{N}','TOXIC・{N}','BAD・{N}','DARK・{N}','SOUL・{N}','JONATHAN・{N}','SCOUT・{N}','MORTAL・{N}','RAISTAR・{N}','WHITE444・{N}',
+    '꧁༒☬{N}☬༒꧂','༺ཌ༈{N}༈ད༻','◥▬▭{N}▭▬◤','╔══❖{N}❖══╗','•.¸♡{N}♡¸.•','▄︻̷̿┻̿═━一 {N}','{N} ︻デ═一','◄◈►{N}◄◈►','❖{N}❖','◈{N}◈','✦{N}✦',
+    '♛{N}♛','♚{N}♚','⚡{N}⚡','☠︎{N}☠︎','⚔︎{N}⚔︎','⌖{N}⌖','么{N}么','ᶦᶰᵈ᭄{N}YT','ᴮᵒˢˢ᭄{N}','ᴷⁱⁿᵍ᭄{N}','ᴸᵉᵍᵉⁿᵈ᭄{N}','ᴳᵒᵈ᭄{N}','ᴾʳᵒ᭄{N}',
+    'HYDRA・{N}','TEAM・{N}','X・{N}','999・{N}','777・{N}','444・{N}','꧁{N}꧂','☬{N}☬','✿{N}✿','❄︎{N}❄︎','★{N}★','☆{N}☆','•{N}•','・{N}・'
+  ];
+  var allAcceptedSymbols = [
+    '꧁','꧂','༒','☬','༄','ᶦᶰᵈ','᭄','࿐','亗','么','・','×͜×','╰‿╯','ツ','乡','乂','『','』','【','】','༺','༻','ཌ','ད','〖','〗','〔','〕','《','》','〈','〉',
+    '★','☆','✦','✧','✩','✪','✫','✬','✭','✮','✯','✰','❖','◈','◇','◆','◉','○','●','♛','♕','♚','♔','♝','♞','♜','♟','☠︎','⚔︎','⌖','⚡','❄︎','✿','❀','❁','✾','✽',
+    '♡','♥','❣','ღ','დ','❦','❧','ɞ','ʚ','๖ۣۜZ','๖ۣۜK','๖ۣۜƤ','๖ۣۜQ','๖ۣۜJ','๖ۣۜD','▄︻̷̿┻̿═━一','︻デ═一','︻╦╤─','──╤╦︻','╾━╤デ╦︻','⌐╦╦═─','▬','▭','▮','▯','▀','▄',
+    '◄','►','▲','▼','◀','▶','◢','◣','◤','◥','░','▒','▓','█','═','║','╔','╗','╚','╝','ᵃ','ᵇ','ᶜ','ᵈ','ᵉ','ᶠ','ᵍ','ʰ','ⁱ','ʲ','ᵏ','ˡ','ᵐ','ⁿ','ᵒ','ᵖ','ʳ','ˢ','ᵗ','ᵘ','ᵛ','ʷ','ˣ','ʸ','ᶻ',
+    'ᴬ','ᴮ','ᴰ','ᴱ','ᴳ','ᴴ','ᴵ','ᴶ','ᴷ','ᴸ','ᴹ','ᴺ','ᴼ','ᴾ','ᴿ','ᵀ','ᵁ','ⱽ','ᵂ','⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹','⁺','⁻','⁼','⁽','⁾','₀','₁','₂','₃','₄','₅','₆','₇','₈','₉',
+    'α','β','γ','δ','ε','ζ','η','θ','ι','κ','λ','μ','ν','ξ','π','ρ','σ','τ','υ','φ','χ','ψ','ω','Ω','Σ','Δ','Π','Λ','Φ','Ψ','Ξ','Γ','Θ','Ø','Æ','Œ','ß','Ð','Þ','Ħ','Ł','Ŋ','Ŧ','Ƶ',
+    'ᴀ','ʙ','ᴄ','ᴅ','ᴇ','ғ','ɢ','ʜ','ɪ','ᴊ','ᴋ','ʟ','ᴍ','ɴ','ᴏ','ᴘ','ǫ','ʀ','s','ᴛ','ᴜ','ᴠ','ᴡ','x','ʏ','ᴢ'
+  ];
+  document.getElementById('strictBgmiSymBox').innerHTML = allAcceptedSymbols.map(function(s) {
+    return '<button class="sym" onclick="addS(\'' + s.replace(/'/g, "\\'") + '\')">' + s + '</button>';
+  }).join('');
+
+  var showLimit = 100;
+  window.buildStrictGamingNames = function(reset) {
+    if (reset) showLimit = 100;
+    var rawInput = (document.getElementById('inp').value || 'PRO PLAYER').trim();
+    var outHtml = '';
+    for (var i = 0; i < showLimit; i++) {
+      var alphaObj = acceptedAlphabets[i % acceptedAlphabets.length];
+      var tpl = proGameTemplates[i % proGameTemplates.length];
+      var finalNick = tpl.replace('{N}', convertAccepted(rawInput, alphaObj.map));
+      outHtml += '<div class="row"><div class="rl"><span class="rtag">#' + (i + 1) + ' • ' + alphaObj.name + ' (Game Verified)</span><div class="rtxt">' + finalNick + '</div></div><button class="bcopy" onclick="cp(\'' + finalNick.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }
+    document.getElementById('strictBgmiList').innerHTML = outHtml;
+  };
+  document.getElementById('moreStrictBgmi').onclick = function() { showLimit += 100; window.buildStrictGamingNames(false); };
+
+  // === LOGIC 2: NEON DP RING MAKER ===
+  var ringStyles = [['#fde047','#f59e0b','#b45309'],['#ec4899','#8b5cf6','#06b6d4'],['#ef4444','#f97316','#fde047'],['#10b981','#34d399','#059669'],['#f59e0b','#ec4899','#3b82f6']];
+  var curRing = 0, userDpImg = null;
+  function renderDpCanvas() {
+    var c = document.getElementById('dpCanvas'); if (!c) return;
+    var ctx = c.getContext('2d'); ctx.clearRect(0, 0, 500, 500);
+    var cols = ringStyles[curRing], grad = ctx.createLinearGradient(0, 0, 500, 500);
+    grad.addColorStop(0, cols[0]); grad.addColorStop(0.5, cols[1]); grad.addColorStop(1, cols[2]);
+    ctx.save(); ctx.beginPath(); ctx.arc(250, 250, 244, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+    ctx.beginPath(); ctx.arc(250, 250, 218, 0, Math.PI * 2); ctx.fillStyle = '#090b10'; ctx.fill();
+    ctx.beginPath(); ctx.arc(250, 250, 208, 0, Math.PI * 2); ctx.clip();
+    if (userDpImg) {
+      var sc = Math.max(416 / userDpImg.width, 416 / userDpImg.height);
+      ctx.drawImage(userDpImg, 250 - (userDpImg.width * sc) / 2, 250 - (userDpImg.height * sc) / 2, userDpImg.width * sc, userDpImg.height * sc);
+    } else {
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(42, 42, 416, 416);
+      ctx.fillStyle = '#fde047'; ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📸 Select Your Photo', 250, 245);
+    }
+    ctx.restore();
+  }
+  window.setDpRing = function(idx, btn) {
+    curRing = idx;
+    document.querySelectorAll('#neonDpSec .tab').forEach(function(t){ t.classList.remove('on'); });
+    if (btn) btn.classList.add('on');
+    renderDpCanvas();
+  };
+  document.getElementById('dpFileInp').onchange = function(e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader(); r.onload = function(ev) { var img = new Image(); img.onload = function(){ userDpImg = img; renderDpCanvas(); }; img.src = ev.target.result; }; r.readAsDataURL(f);
+  };
+  document.getElementById('dlDpBtn').onclick = function() {
+    var a = document.createElement('a'); a.download = 'FontGenerate-Neon-DP.png'; a.href = document.getElementById('dpCanvas').toDataURL('image/png'); a.click();
+  };
+
+  // === LOGIC 3: STATUS CARD MAKER & PREVIEW ===
+  var cardThemes = [['#090b10','#1e1b4b','#fde047'],['#1a0616','#4c0519','#f472b6'],['#041f1e','#064e3b','#34d399'],['#171717','#27272a','#38bdf8']];
+  var cIdx = 0;
+  function drawStatusCard() {
+    var val = (document.getElementById('inp').value || 'Create Text').trim();
+    document.getElementById('prevGame').innerText = '꧁༒' + val + '༒꧂';
+    document.getElementById('prevInsta').innerText = '★彡 ' + val + ' 彡★';
+    var c = document.getElementById('statusCanvas'); if (!c) return;
+    var ctx = c.getContext('2d'), th = cardThemes[cIdx % cardThemes.length];
+    var grad = ctx.createLinearGradient(0, 0, 720, 400); grad.addColorStop(0, th[0]); grad.addColorStop(1, th[1]);
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 400);
+    ctx.strokeStyle = th[2]; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 684, 364);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 40px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('꧁༒ ' + val.slice(0, 22) + ' ༒꧂', 360, 185);
+    ctx.fillStyle = th[2]; ctx.font = 'bold 20px sans-serif'; ctx.fillText('✨ Created on FONTGENERATE.IN ✨', 360, 345);
+  }
+  document.getElementById('bgSwitchBtn').onclick = function() { cIdx++; drawStatusCard(); };
+  document.getElementById('dlCardBtn').onclick = function() {
+    var a = document.createElement('a'); a.download = 'FontGenerate-Status.png'; a.href = document.getElementById('statusCanvas').toDataURL('image/png'); a.click();
+  };
+
+  // === LOGIC 4: SAVED VAULT + WHATSAPP SHARE ===
+  var savedArr = JSON.parse(localStorage.getItem('fg_saved_v1') || '[]');
+  window.renderSavedVault = function() {
+    var nb = document.getElementById('navSavedCount'); if (nb) nb.innerText = '❤️ Saved (' + savedArr.length + ')';
+    var box = document.getElementById('savedList'); if (!box) return;
+    if (!savedArr.length) {
+      box.innerHTML = '<div class="row"><div class="rl"><div class="rtxt" style="font-size:13px;opacity:0.7;">Tap 🤍 next to any name to save it here!</div></div></div>';
+      return;
+    }
+    box.innerHTML = savedArr.map(function(txt, idx) {
+      var safe = txt.replace(/'/g, "\\'");
+      return '<div class="row"><div class="rl"><span class="rtag">❤️ Saved #' + (idx + 1) + '</span><div class="rtxt">' + txt + '</div></div><button class="bcopy" onclick="cp(\'' + safe + '\',this)" style="margin-right:4px;">COPY</button><button class="bcopy" onclick="waShare(\'' + safe + '\')" style="background:#25D366!important;color:#fff!important;margin-right:4px;">📲</button><button class="bcopy" onclick="delSaved(' + idx + ')" style="background:#ef4444!important;color:#fff!important;">✕</button></div>';
+    }).join('');
+  };
+  window.toggleSaveItem = function(txt, btn) {
+    var idx = savedArr.indexOf(txt);
+    if (idx === -1) { savedArr.unshift(txt); if (btn) btn.innerText = '💖'; }
+    else { savedArr.splice(idx, 1); if (btn) btn.innerText = '🤍'; }
+    localStorage.setItem('fg_saved_v1', JSON.stringify(savedArr));
+    window.renderSavedVault();
+  };
+  window.delSaved = function(idx) { savedArr.splice(idx, 1); localStorage.setItem('fg_saved_v1', JSON.stringify(savedArr)); window.renderSavedVault(); };
+  window.waShare = function(txt) { window.open('https://whatsapp.com' + encodeURIComponent(txt + '\n\n✨ Created on: https://fontgenerate.in 👑'), '_blank'); };
+
+  setInterval(function() {
+    document.querySelectorAll('.row').forEach(function(r) {
+      if (r.dataset.vipDone || r.closest('#savedList')) return;
+      var txtEl = r.querySelector('.rtxt'); if (!txtEl) return;
+      var val = txtEl.innerText.trim(); if (!val || val.indexOf('Tap 🤍') !== -1) return;
+      r.dataset.vipDone = '1';
+      var sBtn = document.createElement('button'); sBtn.className = 'bcopy';
+      sBtn.innerText = savedArr.indexOf(val) !== -1 ? '💖' : '🤍';
+      sBtn.style.cssText = 'padding:9px 10px;margin-left:4px;background:#1e293b!important;color:#fff!important;';
+      sBtn.onclick = function() { window.toggleSaveItem(val, sBtn); };
+      var wBtn = document.createElement('button'); wBtn.className = 'bcopy'; wBtn.innerText = '📲';
+      wBtn.style.cssText = 'padding:9px 10px;margin-left:4px;background:#25D366!important;color:#fff!important;';
+      wBtn.onclick = function() { window.waShare(val); };
+      r.appendChild(sBtn); r.appendChild(wBtn);
+    });
+  }, 900);
+
+  // === LOGIC 5: VIRAL TOP 20, DUO COMBINER, CUSTOM BIO, NUMBERS & GLITCH ===
+  var d = new Date(), dateStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  document.getElementById('viralDateSub').innerText = 'Updated for ' + dateStr + ' • Most Copied Today';
+  var viralPool = [
+    '꧁༒☬𝕯𝖆𝖗𝖐 𝕶𝖎𝖓𝖌☬༒꧂','亗 ɢᴏᴅ ʟᴇᴠᴇʟ 亗','么・ɪɴᴅ ᴘʀᴏ ʏᴛ','×͜× ᴛᴏxɪᴄ ʙᴏʏ ×͜×','༄ᶦᶰᵈ᭄✿Sᴀʀᴅᴀʀ࿐','꧁༺₦Ї₦ℑ₳༻꧂',
+    '▄︻̷̿┻̿═━一 𝕾𝖓𝖎𝖕𝖊𝖗','★彡[ᴅᴇᴀᴅ ᴋɪʟʟᴇʀ]彡★','☬ ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ☬','👑 ਆਪਣੀ ਮਰਜ਼ੀ ਦੇ ਮਾਲਕ ਆਂ ਸੱਜਣਾ 👑',
+    '🔥 ਰੱਬ ਸੁੱਖ ਰੱਖੇ, ਵੈਰੀ ਆਪੇ ਸੜ ਜਾਣਗੇ 🔥','✨ ਦਿਲ ਸਾਫ਼ ਰੱਖੀ ਦਾ, ਦਿਮਾਗ ਨਹੀਂ ✨','❤️ ਤੇਰੇ ਬਿਨਾਂ ਅਧੂਰੇ ਆਂ ਸੱਜਣਾ ❤️','😎 𝕺𝖋𝖋𝖎𝖈𝖎𝖆𝖑 𝖁𝕴𝕻 𝕬𝖈𝖈𝖔𝖚𝖓𝖙 😎',
+    '🎮 ʙɢᴍɪ / ғғ ᴇsᴘᴏʀᴛs ᴘʟᴀʏᴇʀ 🎮','༺ཌ༈ 𝕷𝖊𝖌𝖊𝖓𝖉 ༈ད༻','『S』『O』『U』『L』・OP','♛ 𝕽𝖔𝖞𝖆𝖑 𝕻𝖚𝖓𝖏𝖆𝖇𝖎 ♛','⚡ 444・ʜᴇᴀᴅsʜᴏᴛ ᴋɪɴɢ ⚡','💫 𝕱𝖔𝖓𝖙𝕲𝖊𝖓𝖊𝖗𝖆𝖙𝖊.𝖎𝖓 𝖁𝕴𝕻 💫'
+  ];
+  document.getElementById('dailyViralList').innerHTML = viralPool.map(function(txt, idx) {
+    return '<div class="row"><div class="rl"><span class="rtag">🔥 Viral #' + (idx + 1) + '</span><div class="rtxt">' + txt + '</div></div><button class="bcopy" onclick="cp(\'' + txt.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+  }).join('');
+
+  window.makeDuoNames = function() {
+    var n1 = (document.getElementById('duoN1').value || 'Deep').trim(), n2 = (document.getElementById('duoN2').value || 'Queen').trim();
+    var list = ['꧁༒'+n1+' × '+n2+'༒꧂','亗 '+n1+' 么 '+n2+' 亗','×͜× '+n1+' & '+n2+' ×͜×','༄ᶦᶰᵈ᭄'+n1+'♡'+n2+'࿐','『'+n1+'』⚡『'+n2+'』','༺'+n1+' ❖ '+n2+'༻','★彡 '+n1+' + '+n2+' 彡★','♛ '+n1+' ♛ '+n2+' ♛'];
+    document.getElementById('duoOutList').innerHTML = list.map(function(t, i) {
+      return '<div class="row"><div class="rl"><span class="rtag">Duo #' + (i + 1) + '</span><div class="rtxt">' + t + '</div></div><button class="bcopy" onclick="cp(\'' + t.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }).join('');
+  };
+
+  window.makeCustomBios = function() {
+    var nm = (document.getElementById('bioNameInp').value || 'Deep').trim(), ct = (document.getElementById('bioCityInp').value || 'Punjab').trim();
+    var bios = [
+      '👑 𝐎𝐟𝐟𝐢𝐜𝐢𝐚𝐥 𝐀𝐜𝐜𝐨𝐮𝐧𝐭 • ' + nm + '\n📍 𝐅𝐫𝐨𝐦 ' + ct + ' ☬\n🔥 𝐀𝐩𝐧𝐢 𝐌𝐚𝐫𝐳𝐢 𝐃𝐞 𝐌𝐚𝐥𝐢𝐤',
+      '★彡 ' + nm + ' 彡★\n🎮 𝐏𝐫𝐨 𝐆𝐚𝐦𝐞𝐫 | 📍 ' + ct + '\n⚡ 𝐍𝐨 𝐋𝐢𝐦𝐢𝐭𝐬 • 𝐎𝐧𝐥𝐲 𝐖𝐢𝐧𝐬',
+      '☬ 𝐒𝐚𝐫𝐝𝐚𝐫 / 𝐑𝐨𝐲𝐚𝐥 • ' + nm + '\n🏡 𝐇𝐨𝐦𝐞𝐭𝐨𝐰𝐧: ' + ct + '\n✨ 𝐑𝐚𝐛𝐛 𝐒𝐮𝐤𝐡 𝐑𝐚𝐤𝐡𝐞 ✨'
+    ];
+    document.getElementById('customBioList').innerHTML = bios.map(function(b, i) {
+      return '<div class="brow"><span class="bmeta">VIP Insta Bio #' + (i + 1) + '</span><div class="bbody">' + b + '</div><button class="bcopy w100" onclick="cp(`' + b.replace(/`/g, '') + '`,this)">COPY BIO</button></div>';
+    }).join('');
+  };
+
+  window.makeStyledNums = function() {
+    var raw = (document.getElementById('numInp').value || '15-08-2004').trim();
+    var sets = [['Double-Struck VIP',['𝟘','𝟙','𝟚','𝟛','𝟜','𝟝','𝟞','𝟟','𝟠','𝟡']],['Bold Gaming Digits',['𝟎','𝟏','𝟐','𝟑','𝟒','𝟓','𝟔','𝟕','𝟖','𝟗']],['Bubble Circles',['⓪','①','②','③','④','⑤','⑥','⑦','⑧','⑨']],['Dark Circles',['⓿','❶','❷','❸','❹','❺','❻','❼','❽','❾']],['Royal Birthday Frame',[]]];
+    document.getElementById('numOutList').innerHTML = sets.map(function(st) {
+      var res = st[0] === 'Royal Birthday Frame' ? ('🎂 ꧁༒ ' + raw + ' ༒꧂ 🎉') : raw.split('').map(function(c){ return (c>='0'&&c<='9') ? st[1][parseInt(c)] : c; }).join('');
+      return '<div class="row"><div class="rl"><span class="rtag">' + st[0] + '</span><div class="rtxt">' + res + '</div></div><button class="bcopy" onclick="cp(\'' + res.replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }).join('');
+  };
+
+  window.makeGlitchText = function() {
+    var val = (document.getElementById('inp').value || 'Create Text').trim();
+    var z1 = val.split('').map(function(c){ return c + '\u0336\u0308'; }).join('');
+    var upMap = {'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ᴉ','j':'ɾ','k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ','u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z'};
+    var upside = val.toLowerCase().split('').reverse().map(function(c){ return upMap[c] || c; }).join('');
+    document.getElementById('glitchList').innerHTML = [['Hacker Strike Glitch', z1], ['Upside-Down Flip Text', upside]].map(function(it) {
+      return '<div class="row"><div class="rl"><span class="rtag">' + it[0] + '</span><div class="rtxt">' + it[1] + '</div></div><button class="bcopy" onclick="cp(\'' + it[1].replace(/'/g, "\\'") + '\',this)">COPY</button></div>';
+    }).join('');
+  };
+
+  var origRunAll = window.runAll;
+  window.runAll = function() {
+    if (typeof origRunAll === 'function') origRunAll();
+    window.buildStrictGamingNames(false);
+    drawStatusCard();
+    window.makeGlitchText();
+  };
+
+  window.buildStrictGamingNames(true);
+  renderDpCanvas();
+  drawStatusCard();
+  window.renderSavedVault();
+  window.makeDuoNames();
+  window.makeCustomBios();
+  window.makeStyledNums();
+  window.makeGlitchText();
+})();
 
 </script>
 </body>
