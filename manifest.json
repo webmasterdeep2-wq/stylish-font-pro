@@ -1,0 +1,22 @@
+{
+  "name": "FontGenerate.in - Stylish Fonts & Shayari",
+  "short_name": "FontGenerate",
+  "description": "500+ Stylish Names, Swirls, BGMI/FF Fonts & Shayari Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#f59e0b",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
