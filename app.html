@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RoyalChat VIP - Live Voice Rooms & Punjabi Status</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: #070910; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #0d111d; min-height: 100vh; display: flex; flex-direction: column; position: relative; border-left: 1px solid #1e293b; border-right: 1px solid #1e293b; padding-bottom: 72px; }
+    .top-bar { background: linear-gradient(90deg, #13192b, #1d2540); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #ffb703; position: sticky; top: 0; z-index: 100; }
+    .app-logo { font-size: 1.2rem; font-weight: 900; color: #ffd700; }
+    .coin-pill { background: rgba(255, 183, 3, 0.16); border: 1px solid #ffb703; color: #ffd166; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .page { display: none; padding: 14px; flex: 1; }
+    .page.active { display: block; }
+    .lv-badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 800; margin-left: 5px; }
+    .lv-gold { background: linear-gradient(90deg, #ffd700, #ff8c00); color: #000; }
+    .lv-legend { background: linear-gradient(90deg, #ef4444, #ffd700); color: #000; box-shadow: 0 0 8px #ffd700; }
+    .btn-gold { background: linear-gradient(135deg, #ff8c00, #ffb703); color: #000; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.86rem; }
+    .post-creator { background: #141a2b; border: 1px solid #26314d; border-radius: 14px; padding: 12px; margin-bottom: 14px; }
+    .post-creator textarea { width: 100%; background: #0a0d16; border: 1px solid #334155; border-radius: 10px; padding: 10px; color: #fff; font-size: 0.95rem; min-height: 68px; outline: none; resize: none; }
+    .feed-card { background: #141a2b; border: 1px solid rgba(255, 183, 3, 0.25); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .feed-user { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar-ring { width: 42px; height: 42px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; border: 2px solid #ffd700; }
+    .feed-content { background: #090c15; border-radius: 12px; padding: 15px; text-align: center; font-size: 1rem; line-height: 1.65; color: #fff3b0; white-space: pre-wrap; margin-bottom: 10px; border: 1px dashed rgba(255, 183, 3, 0.35); }
+    .feed-actions { display: flex; justify-content: space-around; border-top: 1px solid #26314d; padding-top: 10px; }
+    .act-btn { background: none; border: none; color: #cbd5e1; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .act-btn.liked { color: #ef4444; }
+    .room-header-card { background: linear-gradient(135deg, #2b1845, #141c38); border: 1.5px solid #ffb703; border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .seats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; background: #111626; border: 1px solid #283556; border-radius: 16px; padding: 14px 8px; margin-bottom: 12px; }
+    .seat-item { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .seat-circle { width: 54px; height: 54px; border-radius: 50%; background: #161e33; border: 2px solid #3b4b75; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; position: relative; }
+    .seat-circle.occupied { border-color: #ffd700; box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); }
+    .mic-badge { position: absolute; bottom: -2px; right: -2px; background: #0f172a; border-radius: 50%; padding: 2px; font-size: 0.7rem; }
+    .seat-name { font-size: 0.72rem; font-weight: 700; color: #e2e8f0; margin-top: 5px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .room-chat-box { background: #090c15; border: 1px solid #26314d; border-radius: 12px; height: 175px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .chat-msg { background: rgba(30, 41, 59, 0.75); padding: 6px 10px; border-radius: 10px; font-size: 0.84rem; }
+    .chat-msg.system { background: rgba(255, 183, 3, 0.15); border: 1px solid rgba(255, 183, 3, 0.4); color: #ffd166; font-weight: 700; }
+    .room-input-bar { display: flex; gap: 8px; align-items: center; }
+    .room-input-bar input { flex: 1; background: #141a2b; border: 1px solid #334155; border-radius: 20px; padding: 9px 14px; color: #fff; outline: none; }
+    .gift-open-btn { background: linear-gradient(135deg, #ec4899, #f59e0b); border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 1.2rem; cursor: pointer; }
+    .inbox-item { background: #141a2b; border: 1px solid #26314d; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .call-btn { background: #1e293b; border: 1px solid #ffb703; color: #ffd166; padding: 7px 11px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+    .vip-profile-card { background: radial-gradient(circle at top, #2d1f47, #121726); border: 2px solid #ffd700; border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 14px; }
+    .big-vip-avatar { width: 78px; height: 78px; border-radius: 50%; background: #0f172a; border: 3px solid #ffd700; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; margin: 0 auto 10px auto; }
+    .exp-bar-wrap { background: #090c15; border-radius: 10px; height: 12px; width: 100%; margin: 10px 0 5px 0; overflow: hidden; border: 1px solid #334155; }
+    .exp-bar-fill { background: linear-gradient(90deg, #ff8c00, #ffd700); height: 100%; width: 45%; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84); display: none; justify-content: center; align-items: flex-end; z-index: 999; }
+    .modal-sheet { width: 100%; max-width: 480px; background: #13192b; border-top: 2px solid #ffd700; border-radius: 20px 20px 0 0; padding: 18px; }
+    .gifts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .gift-card { background: #0a0e1a; border: 1px solid #2e3b5e; border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .admin-opt-btn { width: 100%; padding: 11px; margin-bottom: 8px; background: #1e293b; border: 1px solid #334155; color: #fff; border-radius: 10px; font-weight: 700; text-align: left; cursor: pointer; }
+    .admin-opt-btn.danger { border-color: #ef4444; color: #f87171; }
+    .mega-anim-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.9); display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; text-align: center; padding: 20px; }
+    .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #111625; border-top: 1.5px solid #26314d; display: flex; justify-content: space-around; padding: 8px 0; z-index: 200; }
+    .nav-item { background: none; border: none; color: #94a3b8; display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; font-weight: 700; cursor: pointer; gap: 3px; }
+    .nav-item.active { color: #ffd700; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="top-bar">
+    <div class="app-logo">👑 RoyalChat VIP</div>
+    <div class="coin-pill" onclick="claimDailyCoins()">🪙 <span id="user-coins">5000</span> (+Bonus)</div>
+  </div>
+
+  <div id="page-feed" class="page active">
+    <div class="post-creator">
+      <textarea id="new-post-text" placeholder="ਆਪਣੀ ਪੰਜਾਬੀ ਸ਼ਾਇਰੀ ਜਾਂ ਸਟੇਟਸ ਇੱਥੇ ਲਿਖੋ..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <span style="font-size:0.78rem; color:#ffd166;">🔥 ਪੋਸਟ ਕਰਨ ਤੇ +20 EXP</span>
+        <button class="btn-gold" onclick="publishPost()">🚀 ਪੋਸਟ ਕਰੋ</button>
+      </div>
+    </div>
+    <div id="feed-list"></div>
+  </div>
+
+  <div id="page-room" class="page">
+    <div class="room-header-card">
+      <div>
+        <div style="font-weight:800; color:#ffd700; font-size:0.98rem;">🎙️ ਪੰਜਾਬੀ ਯਾਰਾਂ ਦੀ ਮਹਿਫ਼ਿਲ</div>
+        <div style="font-size:0.76rem; color:#4ade80;">● 148 Online • Admin Mode: ON 👑</div>
+      </div>
+      <button class="btn-gold" style="padding:6px 10px; font-size:0.78rem;" onclick="triggerRoyalEntry()">👑 VIP ਐਂਟਰੀ</button>
+    </div>
+    <div style="font-size:0.76rem; color:#94a3b8; text-align:center; margin-bottom:8px;">💡 ਕਿਸੇ ਵੀ ਸੀਟ ਤੇ ਕਲਿੱਕ ਕਰਕੇ Admin ਪਾਵਰ (Mute, Lock, Kick) ਚੈੱਕ ਕਰੋ</div>
+    <div id="seats-grid" class="seats-grid"></div>
+    <div id="room-chat-box" class="room-chat-box"></div>
+    <div class="room-input-bar">
+      <input type="text" id="room-msg-input" placeholder="ਰੂਮ ਵਿੱਚ ਮੈਸੇਜ ਲਿਖੋ..." onkeypress="if(event.key==='Enter') sendRoomMsg()" />
+      <button class="btn-gold" onclick="sendRoomMsg()">Send</button>
+      <button class="gift-open-btn" onclick="openGiftModal()">🎁</button>
+    </div>
+  </div>
+
+  <div id="page-inbox" class="page">
+    <div style="font-weight:800; color:#ffd700; margin-bottom:12px;">💬 ਦੋਸਤ ਅਤੇ ਪ੍ਰਾਈਵੇਟ ਕਾਲ (DM)</div>
+    <div class="inbox-item">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar-ring">🦁</div>
+        <div><div style="font-weight:800;">꧁༒☬𝕾𝖆𝖗𝖉𝖆𝖗☬༒꧂ <span class="lv-badge lv-gold">Lv.68</span></div><div style="font-size:0.78rem; color:#4ade80;">● Online</div></div>
+      </div>
+      <div style="display:flex; gap:6px;"><button class="call-btn" onclick="startFakeCall('Audio Call','Sardar Ji')">📞</button><button class="call-btn" onclick="startFakeCall('Video Call','Sardar Ji')">📹</button></div>
+    </div>
+    <div class="inbox-item">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="avatar-ring">👸</div>
+        <div><div style="font-weight:800;">★彡[𝕶𝖆𝖚𝖗 𝕼𝖚𝖊𝖊𝖓]彡★ <span class="lv-badge lv-legend">Lv.92</span></div><div style="font-size:0.78rem; color:#94a3b8;">ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ 🙏</div></div>
+      </div>
+      <div style="display:flex; gap:6px;"><button class="call-btn" onclick="startFakeCall('Audio Call','Kaur Queen')">📞</button><button class="call-btn" onclick="startFakeCall('Video Call','Kaur Queen')">📹</button></div>
+    </div>
+  </div>
+
+  <div id="page-profile" class="page">
+    <div class="vip-profile-card">
+      <div class="big-vip-avatar">👑</div>
+      <div id="prof-name" style="font-size:1.15rem; font-weight:900; color:#ffd700;">꧁༒☬𝕯𝖊𝖊𝖕 𝕶𝖎𝖓𝖌☬༒꧂</div>
+      <div style="margin-top:6px;">
+        <span id="prof-level-badge" class="lv-badge lv-gold">VIP Level 45 / 100</span>
+        <span class="lv-badge lv-legend">👑 Room Admin</span>
+      </div>
+      <div class="exp-bar-wrap"><div id="prof-exp-bar" class="exp-bar-fill"></div></div>
+      <div style="font-size:0.78rem; color:#cbd5e1;">ਅਗਲਾ ਲੈਵਲ: Level <span id="next-lv-num">46</span></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <input type="text" id="edit-name-input" placeholder="ਨਵਾਂ ਸਟਾਈਲਿਸ਼ ਨਾਮ..." style="flex:1; background:#090c15; border:1px solid #ffb703; border-radius:10px; padding:8px; color:#fff;" />
+        <button class="btn-gold" onclick="updateStylishName()">Save ਨਾਮ</button>
+      </div>
+    </div>
+    <div class="feed-card" style="font-size:0.84rem; line-height:1.7; color:#cbd5e1;">
+      <div style="font-weight:800; color:#ffd700; margin-bottom:4px;">🏆 VIP Level 1–100 ਪਾਵਰ ਚਾਰਟ</div>
+      • <b>Lv.1–39:</b> Silver & Green Star ਬੈਜ<br>
+      • <b>Lv.40–79:</b> Gold Sardar & Diamond VIP ਐਂਟਰੀ<br>
+      • <b>Lv.80–100:</b> LEGEND EMPEROR 👑 + Golden Sher ਐਂਟਰੀ
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('feed',this)"><span style="font-size:1.3rem;">🏠</span>Feed</button>
+    <button class="nav-item" onclick="switchTab('room',this)"><span style="font-size:1.3rem;">🎙️</span>Chatroom</button>
+    <button class="nav-item" onclick="switchTab('inbox',this)"><span style="font-size:1.3rem;">💬</span>Inbox/Call</button>
+    <button class="nav-item" onclick="switchTab('profile',this)"><span style="font-size:1.3rem;">👑</span>VIP Profile</button>
+  </div>
+</div>
+
+<div id="gift-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('gift-modal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between;"><span style="font-weight:800; color:#ffd700;">🎁 Mega Luxury Gift Store</span><button onclick="closeModal('gift-modal')" style="background:none; border:none; color:#fff; font-size:1.2rem;">✖</button></div>
+    <div class="gifts-grid">
+      <div class="gift-card" onclick="sendMegaGift('🌹','Rose',10,false)"><div style="font-size:2rem;">🌹</div><div>Rose</div><div style="color:#ffd166; font-size:0.75rem;">🪙 10</div></div>
+      <div class="gift-card" onclick="sendMegaGift('🏍️','Bullet 350',200,true)"><div style="font-size:2rem;">🏍️</div><div>Bullet 350</div><div style="color:#ffd166; font-size:0.75rem;">🪙 200</div></div>
+      <div class="gift-card" onclick="sendMegaGift('🏎️','Lamborghini',500,true)"><div style="font-size:2rem;">🏎️</div><div>Lambo VIP</div><div style="color:#ffd166; font-size:0.75rem;">🪙 500</div></div>
+      <div class="gift-card" onclick="sendMegaGift('🚁','Helicopter',1000,true)"><div style="font-size:2rem;">🚁</div><div>Helicopter</div><div style="color:#ffd166; font-size:0.75rem;">🪙 1,000</div></div>
+      <div class="gift-card" onclick="sendMegaGift('🦁','Golden Sher',2500,true)"><div style="font-size:2rem;">🦁</div><div>Golden Sher</div><div style="color:#ffd166; font-size:0.75rem;">🪙 2,500</div></div>
+      <div class="gift-card" onclick="sendMegaGift('🏰','Royal Mahal',5000,true)"><div style="font-size:2rem;">🏰</div><div>Royal Mahal</div><div style="color:#ffd166; font-size:0.75rem;">🪙 5,000</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="admin-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('admin-modal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; margin-bottom:10px;"><span id="admin-seat-title" style="font-weight:800; color:#ffd700;">👮 Admin Control</span><button onclick="closeModal('admin-modal')" style="background:none; border:none; color:#fff; font-size:1.2rem;">✖</button></div>
+    <div id="admin-options-list"></div>
+  </div>
+</div>
+
+<div id="mega-anim" class="mega-anim-overlay">
+  <div id="mega-anim-icon" style="font-size:5rem;">🦁</div>
+  <div id="mega-anim-title" style="font-size:1.5rem; font-weight:900; color:#ffd700; margin-top:10px;"></div>
+  <div id="mega-anim-sub" style="font-size:0.95rem; color:#fff; margin-top:6px;"></div>
+</div>
+<script>
+  var userCoins = 5000, userLevel = 45, userExp = 45, userName = "꧁༒☬𝕯𝖊𝖊𝖕 𝕶𝖎𝖓𝖌☬༒꧂", selSeat = 0;
+  var posts = [
+    { user: "꧁༒☬𝕾𝖆𝖗𝖉𝖆𝖗☬༒꧂", lv: 68, avatar: "🦁", text: "👑 ਆਪਣੀ ਔਕਾਤ ਵਿੱਚ ਰਹੀਏ ਤਾਂ ਚੰਗਾ ਹੈ,\nਕਿਉਂਕਿ ਅਸੀਂ ਸਿਰਫ਼ ਰੱਬ ਤੋਂ ਡਰਦੇ ਹਾਂ, ਕਿਸੇ ਦੇ ਬਾਪ ਤੋਂ ਨਹੀਂ! 🔥😎", likes: 42, liked: false },
+    { user: "★彡[𝕶𝖆𝖚𝖗 𝕼𝖚𝖊𝖊𝖓]彡★", lv: 92, avatar: "👸", text: "❤️ ਤੇਰੇ ਨਾਮ ਤੋਂ ਸ਼ੁਰੂ ਤੇ ਤੇਰੇ ਨਾਮ 'ਤੇ ਖ਼ਤਮ,\nਬੱਸ ਇੰਨੀ ਕੁ ਹੈ ਮੇਰੀ ਜ਼ਿੰਦਗੀ ਦੀ ਕਹਾਣੀ! 💑✨", likes: 89, liked: false }
+  ];
+  var seats = [
+    { name: "Deep King", icon: "👑", muted: false, locked: false, coAdmin: true },
+    { name: "Sardar Ji", icon: "🦁", muted: false, locked: false, coAdmin: false },
+    { name: "Kaur Queen", icon: "👸", muted: true, locked: false, coAdmin: true },
+    { name: "Jatt Boys", icon: "😎", muted: false, locked: false, coAdmin: false },
+    { name: "ਖਾਲੀ ਸੀਟ", icon: "🎙️", muted: false, locked: false, coAdmin: false },
+    { name: "ਖਾਲੀ ਸੀਟ", icon: "🎙️", muted: false, locked: false, coAdmin: false },
+    { name: "ਖਾਲੀ ਸੀਟ", icon: "🔒", muted: false, locked: true, coAdmin: false },
+    { name: "ਖਾਲੀ ਸੀਟ", icon: "🎙️", muted: false, locked: false, coAdmin: false }
+  ];
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
+    document.getElementById('page-' + tab).classList.add('active');
+    btn.classList.add('active');
+  }
+  function addExp(pts) {
+    userExp += pts;
+    if (userExp >= 100 && userLevel < 100) {
+      userLevel++; userExp -= 100;
+      showMegaAnim('🎉', 'LEVEL UP! Lv.' + userLevel, 'ਮੁਬਾਰਕਾਂ! ਤੁਸੀਂ VIP Level ' + userLevel + ' ਤੇ ਪਹੁੰਚ ਗਏ ਹੋ!');
+    }
+    document.getElementById('prof-level-badge').innerText = 'VIP Level ' + userLevel + ' / 100';
+    document.getElementById('next-lv-num').innerText = Math.min(100, userLevel + 1);
+    document.getElementById('prof-exp-bar').style.width = userExp + '%';
+  }
+  function claimDailyCoins() {
+    userCoins += 500;
+    document.getElementById('user-coins').innerText = userCoins;
+    alert('🎉 +500 Free VIP Coins ਮਿਲ ਗਏ ਹਨ!');
+  }
+  function renderFeed() {
+    var list = document.getElementById('feed-list');
+    list.innerHTML = '';
+    posts.forEach(function(p, i) {
+      var d = document.createElement('div');
+      d.className = 'feed-card';
+      d.innerHTML = '<div class="feed-user"><div class="avatar-ring">' + p.avatar + '</div><div><div style="font-weight:800;">' + p.user + ' <span class="lv-badge ' + (p.lv >= 80 ? 'lv-legend' : 'lv-gold') + '">Lv.' + p.lv + '</span></div></div></div>' +
+        '<div class="feed-content">' + p.text + '</div>' +
+        '<div class="feed-actions"><button class="act-btn ' + (p.liked ? 'liked' : '') + '" onclick="toggleLike(' + i + ')">❤️ ' + p.likes + '</button><button class="act-btn" onclick="openGiftModal()">🎁 Gift</button><button class="act-btn" onclick="shareWA(' + i + ')">📲 WhatsApp</button></div>';
+      list.appendChild(d);
+    });
+  }
+  function publishPost() {
+    var t = document.getElementById('new-post-text').value.trim();
+    if (!t) return alert('ਪਹਿਲਾਂ ਕੁਝ ਸ਼ਾਇਰੀ ਲਿਖੋ!');
+    posts.unshift({ user: userName, lv: userLevel, avatar: '👑', text: t, likes: 1, liked: true });
+    document.getElementById('new-post-text').value = '';
+    addExp(20); renderFeed();
+  }
+  function toggleLike(i) { posts[i].liked = !posts[i].liked; posts[i].likes += posts[i].liked ? 1 : -1; renderFeed(); }
+  function shareWA(i) { window.open('https://whatsapp.com' + encodeURIComponent(posts[i].text), '_blank'); }
+
+  function renderSeats() {
+    var g = document.getElementById('seats-grid');
+    g.innerHTML = '';
+    seats.forEach(function(s, i) {
+      var occ = s.name !== 'ਖਾਲੀ ਸੀਟ';
+      var el = document.createElement('div');
+      el.className = 'seat-item';
+      el.onclick = function() { openAdminModal(i); };
+      el.innerHTML = '<div class="seat-circle ' + (occ ? 'occupied' : '') + '">' + (s.locked ? '🔒' : s.icon) + (occ ? '<span class="mic-badge">' + (s.muted ? '🔇' : '🎙️') + '</span>' : '') + '</div>' +
+        '<div class="seat-name">' + (s.coAdmin && occ ? '👮 ' : '') + s.name + '</div>';
+      g.appendChild(el);
+    });
+  }
+  function openAdminModal(i) {
+    selSeat = i;
+    var s = seats[i];
+    document.getElementById('admin-seat-title').innerText = '👮 Seat #' + (i + 1) + ': ' + s.name;
+    var l = document.getElementById('admin-options-list');
+    if (s.name === 'ਖਾਲੀ ਸੀਟ') {
+      l.innerHTML = '<button class="admin-opt-btn" onclick="seatAct(\'sit\')">🎙️ ਖੁਦ ਸੀਟ ਤੇ ਬੈਠੋ</button><button class="admin-opt-btn" onclick="seatAct(\'lock\')">' + (s.locked ? '🔓 ਸੀਟ ਅਨਲੌਕ ਕਰੋ' : '🔒 ਸੀਟ ਲੌਕ ਕਰੋ') + '</button>';
+    } else {
+      l.innerHTML = '<button class="admin-opt-btn" onclick="seatAct(\'mute\')">' + (s.muted ? '🎙️ ਮਾਈਕ ਚਾਲੂ (Unmute)' : '🔇 ਮਾਈਕ ਬੰਦ (Mute)') + '</button>' +
+        '<button class="admin-opt-btn" onclick="seatAct(\'coadmin\')">👮 ' + (s.coAdmin ? 'Co-Admin ਹਟਾਓ' : 'Co-Admin ਬਣਾਓ') + '</button>' +
+        '<button class="admin-opt-btn" onclick="closeModal(\'admin-modal\'); openGiftModal();">🎁 ਗਿਫਟ ਭੇਜੋ</button>' +
+        '<button class="admin-opt-btn danger" onclick="seatAct(\'remove\')">⬇️ ਸੀਟ ਤੋਂ ਹਟਾਓ</button>' +
+        '<button class="admin-opt-btn danger" onclick="seatAct(\'kick\')">🚫 ਰੂਮ ਵਿੱਚੋਂ ਬਾਹਰ ਕੱਢੋ (Kick Out)</button>';
+    }
+    document.getElementById('admin-modal').style.display = 'flex';
+  }
+  function seatAct(a) {
+    var s = seats[selSeat];
+    if (a === 'sit') { if (s.locked) return alert('ਸੀਟ ਲੌਕ ਹੈ!'); s.name = userName; s.icon = '👑'; s.muted = false; addLog('🎙️ ' + userName + ' ਸੀਟ ਤੇ ਬੈਠ ਗਏ।', true); }
+    else if (a === 'lock') { s.locked = !s.locked; s.icon = s.locked ? '🔒' : '🎙️'; }
+    else if (a === 'mute') { s.muted = !s.muted; addLog('🔇 Admin ਨੇ ' + s.name + ' ਦਾ ਮਾਈਕ ' + (s.muted ? 'Mute' : 'Unmute') + ' ਕੀਤਾ।', true); }
+    else if (a === 'coadmin') { s.coAdmin = !s.coAdmin; addLog('👮 ' + s.name + ' ਦਾ Co-Admin ਸਟੇਟਸ ਬਦਲਿਆ।', true); }
+    else if (a === 'remove' || a === 'kick') { var old = s.name; seats[selSeat] = { name: 'ਖਾਲੀ ਸੀਟ', icon: '🎙️', muted: false, locked: false, coAdmin: false }; addLog('🚫 Admin ਨੇ ' + old + ' ਨੂੰ ' + (a === 'kick' ? 'Kick Out' : 'Remove') + ' ਕੀਤਾ।', true); }
+    closeModal('admin-modal'); renderSeats();
+  }
+  function addLog(m, sys) {
+    var b = document.getElementById('room-chat-box');
+    var d = document.createElement('div');
+    d.className = 'chat-msg' + (sys ? ' system' : '');
+    d.innerHTML = m; b.appendChild(d); b.scrollTop = b.scrollHeight;
+  }
+  function sendRoomMsg() {
+    var inp = document.getElementById('room-msg-input'), t = inp.value.trim();
+    if (!t) return;
+    addLog('<b style="color:#ffd700;">' + userName + ' [Lv.' + userLevel + ']:</b> ' + t, false);
+    inp.value = ''; addExp(5);
+  }
+  function openGiftModal() { document.getElementById('gift-modal').style.display = 'flex'; }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+  function sendMegaGift(em, title, cost, mega) {
+    if (userCoins < cost) return alert('⚠️ Coins ਘੱਟ ਹਨ! (+Bonus) ਦੱਬੋ।');
+    userCoins -= cost; document.getElementById('user-coins').innerText = userCoins;
+    closeModal('gift-modal'); addExp(Math.ceil(cost / 10));
+    addLog('🎁 ' + userName + ' ਨੇ ' + em + ' <b>' + title + ' (' + cost + ' Coins)</b> ਭੇਜਿਆ!', true);
+    if (mega) showMegaAnim(em, title.toUpperCase() + '!', userName + ' ਵੱਲੋਂ ਸ਼ਾਹੀ ਮੈਗਾ ਗਿਫਟ! 🔥');
+  }
+  function triggerRoyalEntry() { showMegaAnim('🦁', 'VIP LEVEL ' + userLevel + ' ROYAL ENTRY!', '👑 ' + userName + ' ਨੇ ਰੂਮ ਵਿੱਚ ਐਂਟਰੀ ਮਾਰੀ!'); addLog('👑 ' + userName + ' ਨੇ ਸ਼ਾਹੀ ਐਂਟਰੀ ਮਾਰੀ!', true); }
+  function showMegaAnim(ic, ti, su) {
+    var e = document.getElementById('mega-anim');
+    document.getElementById('mega-anim-icon').innerText = ic;
+    document.getElementById('mega-anim-title').innerText = ti;
+    document.getElementById('mega-anim-sub').innerText = su;
+    e.style.display = 'flex'; setTimeout(function() { e.style.display = 'none'; }, 2400);
+  }
+  function startFakeCall(tp, pr) { showMegaAnim('📲', tp + ' — ' + pr, 'ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ...'); }
+  function updateStylishName() {
+    var v = document.getElementById('edit-name-input').value.trim();
+    if (!v) return;
+    userName = v; document.getElementById('prof-name').innerText = v; seats[0].name = v; renderSeats();
+    alert('✅ ਸਟਾਈਲਿਸ਼ ਨਾਮ ਸੇਵ ਹੋ ਗਿਆ!');
+  }
+
+  renderFeed(); renderSeats();
+  addLog('👑 RoyalChat VIP ਰੂਮ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ! ਕਿਸੇ ਵੀ ਸੀਟ ਤੇ ਕਲਿੱਕ ਕਰਕੇ Admin ਪਾਵਰ ਵਰਤੋ।', true);
+</script>
+</body>
+</html>
