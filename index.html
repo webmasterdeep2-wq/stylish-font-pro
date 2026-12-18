@@ -61,7 +61,453 @@
   #toast.show { opacity: 1; bottom: 30px; }
 </style>
 </head>
-<body>
+<body> <!-- =========================================================
+     FONTGENERATE.IN - 8K ULTRA-HD STYLE ROYAL SPIRITUAL HUB
+     Complete Clean Code (Live Clock, Festivals, Navratri, 8K Live Kirtan, Hukamnama & Status Box)
+     ========================================================= -->
+
+<style>
+  .fg-gurdwara-wrapper {
+    width: 100%;
+    max-width: 980px;
+    margin: 15px auto 25px auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .fg-gurdwara-box {
+    background: radial-gradient(circle at top, #1b2440 0%, #0d1224 70%, #080b16 100%);
+    border: 3px double #ffb703;
+    border-radius: 18px;
+    padding: 24px 20px;
+    position: relative;
+    box-shadow: 0 12px 40px rgba(255, 140, 0, 0.28), inset 0 0 30px rgba(255, 183, 3, 0.16);
+    color: #fff;
+    overflow: hidden;
+  }
+
+  .fg-gurdwara-box::before {
+    content: "☬ ਸਤਿਨਾਮ ਸ੍ਰੀ ਵਾਹਿਗੁਰੂ ਜੀ • ਜੈ ਮਾਤਾ ਦੀ 🪔";
+    display: block;
+    background: linear-gradient(90deg, #d95d00, #ff8c00, #ffb703, #ff8c00, #d95d00);
+    color: #110b00;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 7px 10px;
+    margin: -24px -20px 14px -20px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #ffd166;
+  }
+
+  .fg-live-datetime-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 183, 3, 0.12);
+    border: 1px solid rgba(255, 183, 3, 0.35);
+    border-radius: 10px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #ffe8a3;
+  }
+
+  .fg-live-time-badge {
+    background: #ff8c00;
+    color: #110b00;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .fg-live-kirtan-box {
+    background: linear-gradient(135deg, rgba(255, 183, 3, 0.18), rgba(217, 93, 0, 0.24));
+    border: 1.5px solid #ffb703;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .fg-live-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 10px #ef4444;
+    animation: fgBlink 1.2s infinite;
+  }
+
+  @keyframes fgBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .fg-kirtan-header {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffd166;
+    margin-bottom: 10px;
+  }
+
+  .fg-8k-badge {
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .fg-video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 2.5px solid #ffd700;
+    margin-top: 14px;
+    background: #000;
+    box-shadow: 0 0 28px rgba(255, 183, 3, 0.45);
+    display: none;
+  }
+
+  .fg-video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: contrast(1.06) saturate(1.14) brightness(1.03);
+  }
+
+  .fg-rotate-hint {
+    font-size: 0.82rem;
+    color: #fde68a;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .fg-festival-banner {
+    background: linear-gradient(135deg, rgba(217, 93, 0, 0.2), rgba(255, 183, 3, 0.14));
+    border: 1px solid rgba(255, 159, 28, 0.6);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .fg-fest-heading {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffd166;
+    margin-bottom: 4px;
+  }
+
+  .fg-fest-desc {
+    font-size: 0.94rem;
+    color: #f8fafc;
+    line-height: 1.6;
+  }
+
+  .fg-navratri-vidhi-box {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px dashed #ffb703;
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #ffedd5;
+    display: none;
+  }
+
+  .fg-next-mata-badge {
+    display: inline-block;
+    background: rgba(255, 183, 3, 0.2);
+    border: 1px solid #ffb703;
+    color: #ffd166;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .fg-gd-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #ffd166;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(255, 183, 3, 0.45);
+    margin-bottom: 4px;
+  }
+
+  .fg-gd-subtitle {
+    font-size: 0.9rem;
+    color: #ff9f1c;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 183, 3, 0.25);
+    padding-bottom: 8px;
+  }
+
+  .fg-music-bar {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(255, 183, 3, 0.16));
+    border: 1px solid rgba(255, 183, 3, 0.5);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .fg-music-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .fg-music-disc {
+    font-size: 1.6rem;
+    display: inline-block;
+  }
+
+  .fg-spinning {
+    animation: fgSpin 3s linear infinite;
+  }
+
+  @keyframes fgSpin {
+    100% { transform: rotate(360deg); }
+  }
+
+  .fg-music-label {
+    font-size: 0.78rem;
+    color: #4ade80;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .fg-music-track-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #fff3b0;
+  }
+
+  .fg-music-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .fg-gurbani-frame {
+    background: rgba(10, 14, 28, 0.85);
+    border: 1.5px solid rgba(255, 183, 3, 0.55);
+    border-radius: 12px;
+    padding: 18px 15px;
+    text-align: center;
+    font-size: 1.12rem;
+    line-height: 1.9;
+    color: #fff3b0;
+    font-weight: 600;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  .fg-gd-arth {
+    background: rgba(255, 140, 0, 0.08);
+    border: 1px solid rgba(255, 183, 3, 0.4);
+    border-left: 4px solid #ff8c00;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #f1f5f9;
+    display: none;
+    white-space: pre-wrap;
+    text-align: left;
+  }
+
+  .fg-gd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .fg-gd-btn {
+    padding: 9px 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .fg-gd-btn-saffron {
+    background: linear-gradient(135deg, #ff8c00, #ffb703);
+    color: #110b00;
+  }
+  .fg-gd-btn-saffron:hover { transform: translateY(-2px); }
+
+  .fg-gd-btn-red {
+    background: #dc2626;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  }
+  .fg-gd-btn-red:hover { background: #b91c1c; transform: translateY(-2px); }
+
+  .fg-gd-btn-wa {
+    background: #25D366;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+  }
+  .fg-gd-btn-wa:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+  .fg-gd-btn-blue {
+    background: #1e293b;
+    color: #ffd166;
+    border: 1px solid #ffb703;
+  }
+  .fg-gd-btn-blue:hover { background: #293548; }
+
+  .fg-status-studio {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px dashed rgba(255, 183, 3, 0.45);
+  }
+
+  .fg-studio-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #4ade80;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .fg-studio-sub {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .fg-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .fg-pill-btn {
+    background: rgba(255, 183, 3, 0.15);
+    border: 1px solid rgba(255, 183, 3, 0.45);
+    color: #ffd166;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .fg-pill-btn:hover {
+    background: #ffb703;
+    color: #110b00;
+  }
+
+  .fg-status-textarea {
+    width: 100%;
+    min-height: 110px;
+    background: #070a14;
+    border: 1.5px solid #25D366;
+    border-radius: 12px;
+    padding: 14px;
+    color: #ffffff;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    box-sizing: border-box;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+  }
+
+  .fg-char-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 5px;
+    padding: 0 4px;
+  }
+
+  .fg-gd-footer {
+    text-align: center;
+    margin-top: 18px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 183, 3, 0.25);
+    font-size: 0.9rem;
+    color: #ffd166;
+    font-weight: 600;
+  }
+
+  .fg-gd-toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #ff8c00, #ffb703);
+    color: #110b00;
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.6);
+    z-index: 99999;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .fg-gd-title { font-size: 1.22rem; }
+    .fg-gurbani-frame { font-size: 1rem; padding: 14px 10px; }
+    .fg-music-bar { flex-direction: column; text-align: center; }
+    .fg-music-info { justify-content: center; text-align: center; }
+  }
+</style>
+
+<div class="fg-gurdwara-wrapper">
+  <div class="fg-gurdwara-box">
+    
+    <!-- 1. Live Day, Date & Clock -->
+    <div class="fg-live-datetime-bar">
+      <span id="fg-live-date-text">📅 ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...</span>
+      <span id="fg-live-clock-text" class="fg-live-time-badge">⏰ 00:00:00</span>
+    </div>
+
+
 <header>
   <div class="badge">👑 ROYAL FONT &amp; SHAYARI STUDIO</div>
   <h1>FONTGENERATE.IN</h1>
